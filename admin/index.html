@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESLO | پنل مدیریت</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b0e;color:#fff;
+ font-family:Vazirmatn,sans-serif;padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{
+ padding:22px;border:1px solid #39321b;
+ border-radius:18px;background:#151515;margin-bottom:20px;
+}
+.logo{color:#ffe500;font-size:25px;font-weight:800}
+.subtitle{color:#aaa;font-size:13px}
+.card{
+ background:#151719;border:1px solid #303030;
+ border-radius:16px;padding:22px;margin-bottom:18px;
+}
+h2{font-size:18px;margin-top:0}
+input,select{
+ width:100%;padding:13px;margin:7px 0 15px;
+ background:#090b0e;border:1px solid #444;
+ border-radius:10px;color:white;font:inherit;
+}
+button{
+ border:0;border-radius:10px;padding:12px 18px;
+ background:#ffe500;color:#111;font:inherit;
+ font-weight:800;cursor:pointer;margin:4px;
+}
+button.secondary{background:#292929;color:white}
+button.danger{background:#702525;color:white}
+.hidden{display:none!important}
+.word{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:13px 0;border-bottom:1px solid #333;
+}
+.word small{display:block;color:#aaa;margin-top:4px}
+#message{color:#ffe500;font-size:13px;line-height:2}
+@media(max-width:500px){
+ body{padding:12px}
+ .word{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">ESLO ACADEMY</div>
+ <div class="subtitle">پنل مدیریت واژگان</div>
+</header>
+
+<section class="card" id="loginBox">
+ <h2>ورود مدیر</h2>
+ <form id="loginForm">
+  <label>ایمیل مدیر</label>
+  <input id="email" type="email" required placeholder="ایمیل حساب Firebase">
+  <label>رمز عبور</label>
+  <input id="password" type="password" required placeholder="رمز عبور">
+  <button type="submit">ورود به پنل</button>
+ </form>
+ <p id="loginMessage"></p>
+</section>
+
+<section id="adminPanel" class="hidden">
+
+ <div class="card">
+  <h2>مدیریت واژگان</h2>
+
+  <label>زبان</label>
+  <select id="language">
+   <option value="english">انگلیسی</option>
+   <option value="arabic">عربی</option>
+  </select>
+
+  <label>کلمه</label>
+  <input id="word" placeholder="مثلاً Success">
+
+  <label>معنی فارسی</label>
+  <input id="meaning" placeholder="مثلاً موفقیت">
+
+  <button id="saveBtn">افزودن واژه</button>
+  <button class="secondary hidden" id="cancelBtn">لغو ویرایش</button>
+  <p id="message"></p>
+ </div>
+
+ <div class="card">
+  <h2>واژگان ثبت‌شده</h2>
+  <div id="wordList">در حال دریافت واژگان...</div>
+ </div>
+
+ <button class="secondary" id="logoutBtn">خروج از حساب</button>
+</section>
+
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getAuth, signInWithEmailAndPassword,
+ onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+ getDatabase, ref, push, set, update, remove, onValue
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCy0VxR4lHf9iafhExY_U3y7gNEuJmswgU",
+ authDomain: "eslo-academy.firebaseapp.com",
+ databaseURL: "https://eslo-academy-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId: "eslo-academy",
+ storageBucket: "eslo-academy.firebasestorage.app",
+ messagingSenderId: "13436922608",
+ appId: "1:13436922608:web:4a69962ec3614f8cc77035",
+ measurementId: "G-9F1JVWKJX1"
+};
+
+const ADMIN_UID = "xUIbVmMDSofAMDqv80HQbW1ftUq2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const loginBox = document.getElementById("loginBox");
+const adminPanel = document.getElementById("adminPanel");
+const loginMessage = document.getElementById("loginMessage");
+const message = document.getElementById("message");
+const wordList = document.getElementById("wordList");
+
+let editingId = null;
+let editingLanguage = null;
+let currentLanguage = "english";
+let unsubscribe = null;
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ loginMessage.textContent = "در حال ورود...";
+
+ try {
+  await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("email").value.trim(),
+   document.getElementById("password").value
+  );
+ } catch(error) {
+  loginMessage.textContent = "ورود ناموفق بود. ایمیل و رمز را بررسی کن.";
+ }
+});
+
+onAuthStateChanged(auth, user => {
+ if (unsubscribe) {
+  unsubscribe();
+  unsubscribe = null;
+ }
+
+ if (!user) {
+  loginBox.classList.remove("hidden");
+  adminPanel.classList.add("hidden");
+  return;
+ }
+
+ if (user.uid !== ADMIN_UID) {
+  signOut(auth);
+  loginMessage.textContent = "این حساب اجازه ورود به پنل را ندارد.";
+  return;
+ }
+
+ loginBox.classList.add("hidden");
+ adminPanel.classList.remove("hidden");
+ loadWords();
+});
+
+function loadWords(){
+ const path = "vocabulary/" + currentLanguage;
+
+ if (unsubscribe) unsubscribe();
+
+ unsubscribe = onValue(ref(db,path), snapshot => {
+  wordList.replaceChildren();
+
+  if (!snapshot.exists()) {
+   wordList.textContent = "هنوز واژه‌ای ثبت نشده است.";
+   return;
+  }
+
+  snapshot.forEach(item => {
+   const data = item.val();
+
+   const row = document.createElement("div");
+   row.className = "word";
+
+   const info = document.createElement("div");
+   const title = document.createElement("strong");
+   const meaning = document.createElement("small");
+
+   title.textContent = data.word || "";
+   meaning.textContent = data.meaning || "";
+
+   info.append(title,meaning);
+
+   const actions = document.createElement("div");
+
+   const edit = document.createElement("button");
+   edit.className = "secondary";
+   edit.textContent = "ویرایش";
+   edit.onclick = () => editWord(item.key,data,currentLanguage);
+
+   const del = document.createElement("button");
+   del.className = "danger";
+   del.textContent = "حذف";
+   del.onclick = () => deleteWord(item.key,currentLanguage);
+
+   actions.append(edit,del);
+   row.append(info,actions);
+   wordList.append(row);
+  });
+ }, error => {
+  wordList.textContent = "خطا در دریافت اطلاعات.";
+ });
+}
+
+document.getElementById("language").addEventListener("change",e => {
+ currentLanguage = e.target.value;
+ editingId = null;
+ resetForm();
+ loadWords();
+});
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+ const word = document.getElementById("word").value.trim();
+ const meaning = document.getElementById("meaning").value.trim();
+
+ if (!word || !meaning) {
+  message.textContent = "لطفاً کلمه و معنی را وارد کن.";
+  return;
+ }
+
+ try {
+  const path = "vocabulary/" + currentLanguage;
+
+  if (editingId && editingLanguage === currentLanguage) {
+   await update(ref(db,path + "/" + editingId),{word,meaning});
+   message.textContent = "واژه ویرایش شد.";
+  } else {
+   const newWord = push(ref(db,path));
+   await set(newWord,{word,meaning});
+   message.textContent = "واژه با موفقیت اضافه شد.";
+  }
+
+  resetForm();
+ } catch(error) {
+  message.textContent = "ذخیره انجام نشد. دسترسی مدیر را بررسی کن.";
+ }
+});
+
+function editWord(id,data,language){
+ editingId = id;
+ editingLanguage = language;
+ currentLanguage = language;
+
+ document.getElementById("language").value = language;
+ document.getElementById("word").value = data.word || "";
+ document.getElementById("meaning").value = data.meaning || "";
+
+ document.getElementById("saveBtn").textContent = "ذخیره ویرایش";
+ document.getElementById("cancelBtn").classList.remove("hidden");
+ message.textContent = "در حال ویرایش واژه...";
+}
+
+async function deleteWord(id,language){
+ if (!confirm("این واژه حذف شود؟")) return;
+
+ try {
+  await remove(ref(db,"vocabulary/" + language + "/" + id));
+  message.textContent = "واژه حذف شد.";
+ } catch(error) {
+  message.textContent = "حذف انجام نشد.";
+ }
+}
+
+function resetForm(){
+ editingId = null;
+ editingLanguage = null;
+
+ document.getElementById("word").value = "";
+ document.getElementById("meaning").value = "";
+ document.getElementById("saveBtn").textContent = "افزودن واژه";
+ document.getElementById("cancelBtn").classList.add("hidden");
+}
+
+document.getElementById("cancelBtn").onclick = resetForm;
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+</script>
+</body>
+</html>
