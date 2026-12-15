@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -58,7 +59,7 @@ p,li{font-family:"Vazirmatn",sans-serif}
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px,90%);margin:auto}
 
-/* TEXTURE */
+/* BACKGROUND */
 
 body::before{
   content:"";
@@ -73,13 +74,7 @@ body::before{
     linear-gradient(90deg,rgba(255,229,0,.035) 1px,transparent 1px),
     radial-gradient(circle at 12% 18%,rgba(214,169,40,.16),transparent 27%),
     radial-gradient(circle at 88% 65%,rgba(255,229,0,.09),transparent 30%);
-  background-size:
-    90px 90px,
-    90px 90px,
-    45px 45px,
-    45px 45px,
-    auto,
-    auto;
+  background-size:90px 90px,90px 90px,45px 45px,45px 45px,auto,auto;
   opacity:.95;
 }
 
@@ -92,8 +87,6 @@ body::after{
   opacity:.10;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
-
-/* GLASS */
 
 .glass{
   background:rgba(255,255,255,.045);
@@ -168,7 +161,30 @@ nav a.nav-highlight{
   border-color:var(--yellow);
 }
 
-/* MOBILE MENU BUTTON */
+.header-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.tool-btn{
+  min-width:43px;
+  height:43px;
+  padding:0 11px;
+  border:1px solid rgba(255,229,0,.3);
+  border-radius:12px;
+  background:rgba(255,229,0,.07);
+  color:var(--yellow);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.tool-btn:hover{
+  background:rgba(255,229,0,.16);
+  transform:translateY(-2px);
+}
 
 .menu-toggle{
   display:none;
@@ -426,8 +442,6 @@ section{padding:78px 0}
   font-weight:700;
 }
 
-/* SERVICES */
-
 .services{
   background:rgba(255,255,255,.018);
   border-top:1px solid var(--border);
@@ -446,9 +460,6 @@ section{padding:78px 0}
   border:1px solid rgba(255,229,0,.2);
 }
 
-/* WHY */
-
-.why{position:relative}
 .why-content{
   max-width:760px;
   margin:auto;
@@ -458,8 +469,6 @@ section{padding:78px 0}
 }
 .why-content h2{font-size:38px;margin-bottom:15px}
 .why-content p{color:var(--gray)}
-
-/* CTA */
 
 .cta{
   text-align:center;
@@ -475,106 +484,6 @@ section{padding:78px 0}
 .cta h2{font-size:35px;margin-bottom:12px}
 .cta p{color:var(--gray);margin-bottom:24px}
 
-/* FOOTER */
-
-footer{
-  border-top:1px solid var(--border);
-  padding:32px 0;
-  text-align:center;
-  color:var(--gray);
-  font-size:12px;
-  background:rgba(0,0,0,.2);
-}
-
-footer strong{
-  color:var(--yellow);
-  font-family:"Readex Pro",sans-serif;
-}
-
-.footer-links{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin:13px 0;
-}
-
-.footer-links a{color:#aaa;transition:.2s}
-.footer-links a:hover{color:var(--yellow)}
-  
-.header-tools{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.tool-btn{
-  min-width:43px;
-  height:43px;
-  padding:0 11px;
-  border:1px solid rgba(255,229,0,.3);
-  border-radius:12px;
-  background:rgba(255,229,0,.07);
-  color:var(--yellow);
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.tool-btn:hover{
-  background:rgba(255,229,0,.16);
-  transform:translateY(-2px);
-}
-
-@media(max-width:760px){
-  .header-tools{margin-right:auto}
-  .nav{gap:9px}
-}
-
-/* DAY THEME */
-body.light{
-  --bg:#F3F4F6;
-  --surface:rgba(255,255,255,.7);
-  --white:#17191D;
-  --gray:#626873;
-  --border:rgba(20,25,35,.13);
-  color:var(--white);
-  background:var(--bg);
-}
-
-body.light header{
-  background:rgba(245,246,248,.92);
-}
-
-body.light .nav nav a{color:#333}
-body.light .nav nav a.nav-highlight{color:#111}
-body.light .glass,
-body.light .card{
-  background:rgba(255,255,255,.76);
-  box-shadow:0 12px 35px rgba(0,0,0,.06);
-}
-body.light .hero-card{
-  background:linear-gradient(145deg,#fff,#eceef1);
-}
-body.light .services{
-  background:rgba(0,0,0,.025);
-}
-body.light footer{
-  background:rgba(255,255,255,.5);
-}
-body.light .footer-links a{color:#555}
-body.light .btn-glass{
-  color:#222;
-  border-color:rgba(0,0,0,.2);
-  background:rgba(255,255,255,.65);
-}
-body.light .nav nav{
-  background:rgba(255,255,255,.98);
-}
-body.light .nav nav a{
-  color:#333;
-}
 /* COUNTDOWN */
 
 .countdown-section{
@@ -601,10 +510,7 @@ body.light .nav nav a{
   margin:10px 0 5px;
 }
 
-.countdown-title p{
-  color:var(--gray);
-  margin:0;
-}
+.countdown-title p{color:var(--gray);margin:0}
 
 .countdown-grid{
   max-width:1000px;
@@ -622,7 +528,6 @@ body.light .nav nav a{
   border-radius:24px;
   background:rgba(255,255,255,.045);
   backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
   box-shadow:0 15px 45px rgba(0,0,0,.25);
   overflow:hidden;
   transition:.3s;
@@ -659,11 +564,7 @@ body.light .nav nav a{
   position:relative;
 }
 
-.countdown-number{
-  margin:25px 0 10px;
-  position:relative;
-}
-
+.countdown-number{margin:25px 0 10px;position:relative}
 .countdown-number span{
   font-family:'Lalezar',sans-serif;
   font-size:75px;
@@ -671,37 +572,280 @@ body.light .nav nav a{
   color:var(--yellow);
   text-shadow:0 0 25px rgba(255,229,0,.2);
 }
-
 .countdown-number small{
   display:block;
   color:var(--gray);
   font-family:'Vazirmatn',sans-serif;
   margin-top:5px;
 }
+.countdown-text{color:var(--gray);font-size:14px;position:relative}
 
-.countdown-text{
-  color:var(--gray);
-  font-size:14px;
+/* WORD ROUTINE */
+
+.word-routine{
   position:relative;
+  overflow:hidden;
 }
 
-@media(max-width:760px){
-  .countdown-section{
-    padding:60px 5%;
-  }
+.word-routine::before{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:rgba(255,229,0,.055);
+  filter:blur(100px);
+  top:10%;
+  right:-160px;
+  pointer-events:none;
+}
 
-  .countdown-grid{
-    grid-template-columns:1fr;
-  }
+.routine-box{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+  padding:30px;
+  border:1px solid rgba(255,229,0,.23);
+  border-radius:25px;
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(18px);
+}
 
-  .countdown-title h2{
-    font-size:31px;
-  }
+.routine-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
 
-  .countdown-number span{
-    font-size:65px;
-  }
-  }
+.routine-label{
+  color:var(--yellow);
+  font-family:"Readex Pro",sans-serif;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.routine-date{
+  color:var(--gray);
+  font-size:12px;
+}
+
+.routine-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-bottom:25px;
+}
+
+.routine-stat{
+  padding:17px 12px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(255,255,255,.035);
+}
+
+.routine-stat strong{
+  display:block;
+  font-family:"Readex Pro",sans-serif;
+  font-size:27px;
+  color:var(--yellow);
+}
+
+.routine-stat span{
+  font-size:12px;
+  color:var(--gray);
+}
+
+.progress-area{margin-bottom:28px}
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  margin-bottom:9px;
+}
+
+.progress-info span:last-child{color:var(--yellow)}
+
+.progress-track{
+  height:10px;
+  background:rgba(255,255,255,.09);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--yellow));
+  border-radius:20px;
+  transition:width .35s;
+}
+
+.word-columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.word-group{
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  background:rgba(255,255,255,.025);
+}
+
+.word-group-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:12px;
+}
+
+.word-group-title h3{font-size:23px}
+.word-group-title span{
+  font-family:"Readex Pro",sans-serif;
+  color:var(--yellow);
+  font-size:11px;
+}
+
+.word-list{
+  display:grid;
+  gap:9px;
+}
+
+.word-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+  transition:.2s;
+}
+
+.word-item.done{
+  border-color:rgba(255,229,0,.35);
+  background:rgba(255,229,0,.055);
+}
+
+.word-content{min-width:0}
+.word-content strong{
+  display:block;
+  font-family:"Readex Pro","Vazirmatn",sans-serif;
+  font-size:14px;
+  color:var(--white);
+  direction:auto;
+  overflow-wrap:anywhere;
+}
+
+.word-content small{
+  display:block;
+  color:var(--gray);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.word-check{
+  flex-shrink:0;
+  width:23px;
+  height:23px;
+  accent-color:var(--yellow);
+  cursor:pointer;
+}
+
+.routine-note{
+  text-align:center;
+  color:var(--gray);
+  font-size:11px;
+  margin-top:20px;
+}
+
+body.light .routine-box,
+body.light .word-group,
+body.light .routine-stat{
+  background:rgba(255,255,255,.75);
+}
+
+body.light .word-item{
+  background:rgba(0,0,0,.025);
+}
+
+body.light .word-content strong{color:#17191D}
+body.light .progress-track{background:rgba(0,0,0,.1)}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--border);
+  padding:32px 0;
+  text-align:center;
+  color:var(--gray);
+  font-size:12px;
+  background:rgba(0,0,0,.2);
+}
+
+footer strong{
+  color:var(--yellow);
+  font-family:"Readex Pro",sans-serif;
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:13px 0;
+}
+
+.footer-links a{color:#aaa;transition:.2s}
+.footer-links a:hover{color:var(--yellow)}
+
+/* LIGHT THEME */
+
+body.light{
+  --bg:#F3F4F6;
+  --surface:rgba(255,255,255,.7);
+  --white:#17191D;
+  --gray:#626873;
+  --border:rgba(20,25,35,.13);
+  color:var(--white);
+  background:var(--bg);
+}
+
+body.light header{background:rgba(245,246,248,.92)}
+body.light .nav nav a{color:#333}
+body.light .nav nav a.nav-highlight{color:#111}
+
+body.light .glass,
+body.light .card{
+  background:rgba(255,255,255,.76);
+  box-shadow:0 12px 35px rgba(0,0,0,.06);
+}
+
+body.light .hero-card{
+  background:linear-gradient(145deg,#fff,#eceef1);
+}
+
+body.light .services{background:rgba(0,0,0,.025)}
+body.light footer{background:rgba(255,255,255,.5)}
+body.light .footer-links a{color:#555}
+
+body.light .btn-glass{
+  color:#222;
+  border-color:rgba(0,0,0,.2);
+  background:rgba(255,255,255,.65);
+}
+
+body.light .nav nav{background:rgba(255,255,255,.98)}
+body.light .nav nav a{color:#333}
 
 /* RESPONSIVE */
 
@@ -710,15 +854,10 @@ body.light .nav nav a{
 }
 
 @media(max-width:760px){
-  .nav{
-    min-height:72px;
-    flex-direction:row;
-    padding:10px 0;
-  }
-
+  .header-tools{margin-right:auto}
+  .nav{gap:9px;min-height:72px;padding:10px 0}
   .logo{font-size:22px}
   .logo img{width:42px;height:42px}
-
   .menu-toggle{display:flex}
 
   .nav nav{
@@ -735,7 +874,6 @@ body.light .nav nav a{
     border-radius:18px;
     background:rgba(12,14,17,.97);
     backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
     box-shadow:0 20px 50px rgba(0,0,0,.55);
     opacity:0;
     visibility:hidden;
@@ -769,6 +907,15 @@ body.light .nav nav a{
   .hero-card{padding:32px 20px}
   section{padding:60px 0}
   .section-title h2{font-size:31px}
+  .countdown-grid{grid-template-columns:1fr}
+  .countdown-title h2{font-size:31px}
+  .countdown-number span{font-size:65px}
+  .word-columns{grid-template-columns:1fr}
+  .routine-box{padding:18px}
+  .routine-summary{gap:7px}
+  .routine-stat{padding:13px 5px}
+  .routine-stat strong{font-size:22px}
+  .routine-stat span{font-size:10px}
 }
 
 @media(min-width:761px){
@@ -798,24 +945,16 @@ body.light .nav nav a{
            onerror="this.style.display='none'">
       ESLO ACADEMY
     </a>
-    
-<div class="header-tools">
-  <button id="themeToggle" class="tool-btn" type="button" aria-label="تغییر تم">
-    ☀️
-  </button>
 
-  <button id="langToggle" class="tool-btn" type="button">
-    EN
-  </button>
-</div>
-
+    <div class="header-tools">
+      <button id="themeToggle" class="tool-btn" type="button" aria-label="تغییر تم">☀️</button>
+      <button id="langToggle" class="tool-btn" type="button">EN</button>
+    </div>
 
     <button class="menu-toggle" id="menuToggle"
       type="button" aria-label="باز کردن منو"
       aria-expanded="false" aria-controls="mainMenu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
 
     <nav id="mainMenu">
@@ -831,6 +970,8 @@ body.light .nav nav a{
 </header>
 
 <main>
+
+<!-- HERO -->
 
 <div class="hero">
   <div class="container hero-grid">
@@ -863,7 +1004,9 @@ body.light .nav nav a{
 
   </div>
 </div>
+
 <!-- COUNTDOWN -->
+
 <section class="countdown-section">
   <div class="countdown-title">
     <span>ESLO COUNTDOWN</span>
@@ -873,36 +1016,105 @@ body.light .nav nav a{
 
   <div class="countdown-grid">
 
-    <div class="countdown-card cultural">
+    <div class="countdown-card">
       <div class="countdown-label">کنکور فرهنگیان</div>
       <div class="countdown-date">اردیبهشت ۱۴۰۶</div>
-
       <div class="countdown-number">
         <span id="farhangianDays">---</span>
         <small>روز</small>
       </div>
-
-      <div class="countdown-text">
-        تا کنکور فرهنگیان
-      </div>
+      <div class="countdown-text">تا کنکور فرهنگیان</div>
     </div>
 
-    <div class="countdown-card national">
+    <div class="countdown-card">
       <div class="countdown-label">کنکور سراسری انسانی</div>
       <div class="countdown-date">تیر ۱۴۰۶</div>
-
       <div class="countdown-number">
         <span id="nationalDays">---</span>
         <small>روز</small>
       </div>
-
-      <div class="countdown-text">
-        تا کنکور سراسری
-      </div>
+      <div class="countdown-text">تا کنکور سراسری</div>
     </div>
 
   </div>
 </section>
+
+<!-- DAILY WORD ROUTINE -->
+
+<section class="word-routine" id="word-routine">
+  <div class="container">
+
+    <div class="section-title">
+      <span class="routine-label">ESLO WORD ROUTINE</span>
+      <h2>روتین واژگان روزانه</h2>
+      <p>هر روز ۲۰ واژه؛ قدمی کوچک برای پیشرفتی بزرگ.</p>
+    </div>
+
+    <div class="routine-box">
+
+      <div class="routine-top">
+        <div>
+          <div class="routine-label">DAILY VOCABULARY</div>
+          <h3 class="special-title">برنامه امروز تو</h3>
+        </div>
+        <div class="routine-date" id="routineDate">امروز</div>
+      </div>
+
+      <div class="routine-summary">
+        <div class="routine-stat">
+          <strong id="englishDone">۰/۱۰</strong>
+          <span>واژه انگلیسی</span>
+        </div>
+        <div class="routine-stat">
+          <strong id="arabicDone">۰/۱۰</strong>
+          <span>واژه عربی</span>
+        </div>
+        <div class="routine-stat">
+          <strong id="totalDone">۰/۲۰</strong>
+          <span>مجموع مطالعه</span>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-info">
+          <span>پیشرفت روزانه</span>
+          <span id="progressPercent">۰٪</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="word-columns">
+
+        <div class="word-group">
+          <div class="word-group-title">
+            <h3>واژگان انگلیسی</h3>
+            <span>ENGLISH · 10</span>
+          </div>
+          <div class="word-list" id="englishWords"></div>
+        </div>
+
+        <div class="word-group">
+          <div class="word-group-title">
+            <h3>واژگان عربی</h3>
+            <span>ARABIC · 10</span>
+          </div>
+          <div class="word-list" id="arabicWords"></div>
+        </div>
+
+      </div>
+
+      <p class="routine-note">
+        فهرست واژگان به‌زودی توسط آکادمی اسلو منتشر می‌شود.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- THREE STEPS -->
+
 <section>
   <div class="container">
 
@@ -934,6 +1146,8 @@ body.light .nav nav a{
     </div>
   </div>
 </section>
+
+<!-- SERVICES -->
 
 <section class="services">
   <div class="container">
@@ -984,6 +1198,8 @@ body.light .nav nav a{
   </div>
 </section>
 
+<!-- WHY ESLO -->
+
 <section class="why">
   <div class="container">
     <div class="why-content glass">
@@ -997,20 +1213,22 @@ body.light .nav nav a{
   </div>
 </section>
 
+<!-- CTA -->
+
 <section>
   <div class="container">
-
     <div class="cta">
       <h2>آماده شروعی متفاوت هستی؟</h2>
       <p>قدم اول را بردار و مسیرت را با آکادمی اسلو آغاز کن.</p>
       <a class="btn" href="register/">ورود به صفحه ثبت‌نام</a>
       <a class="btn-glass" href="rank-estimate/">تخمین تراز</a>
     </div>
-
   </div>
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container">
@@ -1029,6 +1247,9 @@ body.light .nav nav a{
 </footer>
 
 <script>
+
+/* MOBILE MENU */
+
 const menuToggle = document.getElementById("menuToggle");
 const mainMenu = document.getElementById("mainMenu");
 
@@ -1074,20 +1295,18 @@ window.addEventListener("resize",function(){
     closeMenu();
   }
 });
-  // COUNTDOWN
+
+/* COUNTDOWN */
+
 function updateCountdown(){
 
   const now = new Date();
-
-  // کنکور فرهنگیان - اردیبهشت ۱۴۰۶
   const farhangianDate = new Date("2027-04-30T08:00:00");
-
-  // کنکور سراسری انسانی - تیر ۱۴۰۶
   const nationalDate = new Date("2027-07-02T08:00:00");
 
   function getDays(target){
     const diff = target - now;
-    return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    return Math.max(0,Math.ceil(diff/(1000*60*60*24)));
   }
 
   document.getElementById("farhangianDays").textContent =
@@ -1098,26 +1317,175 @@ function updateCountdown(){
 }
 
 updateCountdown();
-setInterval(updateCountdown, 60000);
+setInterval(updateCountdown,60000);
+
+/* THEME */
+
 const themeToggle = document.getElementById("themeToggle");
 
-function setTheme(theme) {
-    document.body.classList.toggle("light", theme === "light");
+function setTheme(theme){
+  document.body.classList.toggle("light",theme==="light");
 
-    if (themeToggle) {
-        themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
-    }
+  themeToggle.textContent =
+    theme==="light" ? "🌙" : "☀️";
 
-    localStorage.setItem("eslo-theme", theme);
+  localStorage.setItem("eslo-theme",theme);
 }
 
 const savedTheme = localStorage.getItem("eslo-theme") || "dark";
 setTheme(savedTheme);
 
-themeToggle?.addEventListener("click", () => {
-    const isLight = document.body.classList.contains("light");
-    setTheme(isLight ? "dark" : "light");
+themeToggle.addEventListener("click",function(){
+  const isLight = document.body.classList.contains("light");
+  setTheme(isLight ? "dark" : "light");
 });
+
+/* DAILY WORD ROUTINE */
+
+/*
+  بعداً واژه‌ها را در همین دو آرایه وارد می‌کنیم.
+
+  ساختار هر واژه:
+  {word:"واژه", meaning:"معنی", translation:"ترجمه"}
+*/
+
+const englishVocabulary = [
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""}
+];
+
+const arabicVocabulary = [
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""},
+  {word:"",meaning:"",translation:""}
+];
+
+const routineDate = new Date().toLocaleDateString("fa-IR");
+document.getElementById("routineDate").textContent =
+  "تاریخ امروز: " + routineDate;
+
+/* تاریخ میلادی برای کلید ذخیره‌سازی روزانه */
+const todayKey = new Date().toISOString().slice(0,10);
+const storageKey = "eslo-word-progress-" + todayKey;
+
+let wordProgress = {};
+
+try{
+  wordProgress = JSON.parse(localStorage.getItem(storageKey)) || {};
+}catch(error){
+  wordProgress = {};
+}
+
+function saveWordProgress(){
+  localStorage.setItem(storageKey,JSON.stringify(wordProgress));
+}
+
+function renderWords(words,containerId,language){
+
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  words.forEach(function(item,index){
+
+    const key = language + "-" + index;
+    const isDone = wordProgress[key] === true;
+
+    const row = document.createElement("div");
+    row.className = "word-item" + (isDone ? " done" : "");
+
+    const content = document.createElement("div");
+    content.className = "word-content";
+
+    const word = document.createElement("strong");
+    word.textContent = item.word || "واژه " + (index+1);
+
+    const meaning = document.createElement("small");
+    meaning.textContent =
+      item.meaning || "معنی و توضیحات به‌زودی اضافه می‌شود";
+
+    content.appendChild(word);
+    content.appendChild(meaning);
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "word-check";
+    checkbox.checked = isDone;
+    checkbox.setAttribute("aria-label","علامت‌زدن واژه به‌عنوان مطالعه‌شده");
+
+    checkbox.addEventListener("change",function(){
+
+      wordProgress[key] = checkbox.checked;
+
+      if(!checkbox.checked){
+        delete wordProgress[key];
+      }
+
+      saveWordProgress();
+      row.classList.toggle("done",checkbox.checked);
+      updateWordProgress();
+    });
+
+    row.appendChild(content);
+    row.appendChild(checkbox);
+    container.appendChild(row);
+  });
+}
+
+function updateWordProgress(){
+
+  let englishCount = 0;
+  let arabicCount = 0;
+
+  englishVocabulary.forEach(function(item,index){
+    if(wordProgress["english-"+index]){
+      englishCount++;
+    }
+  });
+
+  arabicVocabulary.forEach(function(item,index){
+    if(wordProgress["arabic-"+index]){
+      arabicCount++;
+    }
+  });
+
+  const total = englishCount + arabicCount;
+  const percent = Math.round((total/20)*100);
+
+  document.getElementById("englishDone").textContent =
+    englishCount + "/10";
+
+  document.getElementById("arabicDone").textContent =
+    arabicCount + "/10";
+
+  document.getElementById("totalDone").textContent =
+    total + "/20";
+
+  document.getElementById("progressPercent").textContent =
+    percent + "٪";
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+}
+
+renderWords(englishVocabulary,"englishWords","english");
+renderWords(arabicVocabulary,"arabicWords","arabic");
+updateWordProgress();
+
 </script>
 
 </body>
