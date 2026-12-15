@@ -13,1243 +13,755 @@
 
 <style>
 @font-face{
-  font-family:"Kalameh";
-  src:url("fonts/Kalameh-Bold.woff2") format("woff2");
-  font-weight:700;
-  font-display:swap;
+font-family:"Kalameh";
+src:url("fonts/Kalameh-Bold.woff2") format("woff2");
+font-weight:700;
+font-display:swap;
 }
 
 :root{
-  --bg:#090B0E;
-  --surface:rgba(255,255,255,.045);
-  --yellow:#FFE500;
-  --gold:#D6A928;
-  --white:#F5F5F2;
-  --gray:#A5A5A5;
-  --border:rgba(255,255,255,.12);
+--bg:#090B0E;
+--surface:rgba(255,255,255,.045);
+--yellow:#FFE500;
+--gold:#D6A928;
+--white:#F5F5F2;
+--gray:#A5A5A5;
+--border:rgba(255,255,255,.12);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-
 body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:"IBM Plex Sans Arabic",sans-serif;
-  line-height:2;
-  overflow-x:hidden;
-  position:relative;
+background:var(--bg);
+color:var(--white);
+font-family:"IBM Plex Sans Arabic",sans-serif;
+line-height:2;
+overflow-x:hidden;
+position:relative;
 }
-
 body,button{font-family:"IBM Plex Sans Arabic",sans-serif}
 h1,h2,h3,h4{
-  font-family:"Lalezar",sans-serif;
-  font-weight:400;
-  line-height:1.5;
+font-family:"Lalezar",sans-serif;
+font-weight:400;
+line-height:1.5;
 }
 a,button,nav{font-family:"Estedad",sans-serif}
 p,li{font-family:"Vazirmatn",sans-serif}
-.english,.number,.tag,.logo-en{
-  font-family:"Readex Pro",sans-serif;
-}
+.english,.number,.tag,.logo-en{font-family:"Readex Pro",sans-serif}
 .special-title{
-  font-family:"Kalameh","Lalezar",sans-serif;
-  font-weight:700;
+font-family:"Kalameh","Lalezar",sans-serif;
+font-weight:700;
 }
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px,90%);margin:auto}
 
-/* BACKGROUND */
-
 body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  pointer-events:none;
-  background-image:
-    linear-gradient(30deg,transparent 48%,rgba(255,229,0,.055) 49%,rgba(255,229,0,.055) 50%,transparent 51%),
-    linear-gradient(150deg,transparent 48%,rgba(255,255,255,.035) 49%,rgba(255,255,255,.035) 50%,transparent 51%),
-    linear-gradient(rgba(255,229,0,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,229,0,.035) 1px,transparent 1px),
-    radial-gradient(circle at 12% 18%,rgba(214,169,40,.16),transparent 27%),
-    radial-gradient(circle at 88% 65%,rgba(255,229,0,.09),transparent 30%);
-  background-size:90px 90px,90px 90px,45px 45px,45px 45px,auto,auto;
-  opacity:.95;
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+pointer-events:none;
+background-image:
+linear-gradient(30deg,transparent 48%,rgba(255,229,0,.055) 49%,rgba(255,229,0,.055) 50%,transparent 51%),
+linear-gradient(150deg,transparent 48%,rgba(255,255,255,.035) 49%,rgba(255,255,255,.035) 50%,transparent 51%),
+linear-gradient(rgba(255,229,0,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,229,0,.035) 1px,transparent 1px),
+radial-gradient(circle at 12% 18%,rgba(214,169,40,.16),transparent 27%),
+radial-gradient(circle at 88% 65%,rgba(255,229,0,.09),transparent 30%);
+background-size:90px 90px,90px 90px,45px 45px,45px 45px,auto,auto;
+opacity:.95;
 }
-
 body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.10;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+opacity:.10;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
-
 .glass{
-  background:rgba(255,255,255,.045);
-  border:1px solid var(--border);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 15px 45px rgba(0,0,0,.2);
+background:rgba(255,255,255,.045);
+border:1px solid var(--border);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+box-shadow:0 15px 45px rgba(0,0,0,.2);
 }
 
 /* HEADER */
-
 header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(9,11,14,.86);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(9,11,14,.86);
+border-bottom:1px solid var(--border);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
 }
-
 .nav{
-  min-height:82px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
+min-height:82px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
 }
-
 .logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:var(--yellow);
-  font-family:"Lalezar",sans-serif;
-  font-size:25px;
-  white-space:nowrap;
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--yellow);
+font-family:"Lalezar",sans-serif;
+font-size:25px;
+white-space:nowrap;
 }
-
-.logo img{
-  width:48px;
-  height:48px;
-  object-fit:contain;
-}
-
+.logo img{width:48px;height:48px;object-fit:contain}
 nav{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-  font-size:12px;
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:9px;
+font-size:12px;
 }
-
 nav a{
-  color:#ddd;
-  padding:8px 13px;
-  border:1px solid transparent;
-  border-radius:12px;
-  transition:.25s;
+color:#ddd;
+padding:8px 13px;
+border:1px solid transparent;
+border-radius:12px;
+transition:.25s;
 }
-
 nav a:hover{
-  color:var(--yellow);
-  border-color:rgba(255,229,0,.25);
-  background:rgba(255,229,0,.07);
+color:var(--yellow);
+border-color:rgba(255,229,0,.25);
+background:rgba(255,229,0,.07);
 }
-
 nav a.nav-highlight{
-  color:#111;
-  background:var(--yellow);
-  font-weight:800;
-  border-color:var(--yellow);
+color:#111;
+background:var(--yellow);
+font-weight:800;
+border-color:var(--yellow);
 }
-
-.header-tools{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
+.header-tools{display:flex;align-items:center;gap:8px}
 .tool-btn{
-  min-width:43px;
-  height:43px;
-  padding:0 11px;
-  border:1px solid rgba(255,229,0,.3);
-  border-radius:12px;
-  background:rgba(255,229,0,.07);
-  color:var(--yellow);
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.25s;
+min-width:43px;
+height:43px;
+padding:0 11px;
+border:1px solid rgba(255,229,0,.3);
+border-radius:12px;
+background:rgba(255,229,0,.07);
+color:var(--yellow);
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+transition:.25s;
 }
-
-.tool-btn:hover{
-  background:rgba(255,229,0,.16);
-  transform:translateY(-2px);
-}
-
+.tool-btn:hover{background:rgba(255,229,0,.16);transform:translateY(-2px)}
 .menu-toggle{
-  display:none;
-  width:46px;
-  height:44px;
-  border:1px solid rgba(255,229,0,.3);
-  border-radius:13px;
-  background:rgba(255,229,0,.07);
-  cursor:pointer;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:6px;
+display:none;
+width:46px;
+height:44px;
+border:1px solid rgba(255,229,0,.3);
+border-radius:13px;
+background:rgba(255,229,0,.07);
+cursor:pointer;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:6px;
 }
-
 .menu-toggle span{
-  width:21px;
-  height:2px;
-  border-radius:5px;
-  background:var(--yellow);
-  transition:.3s;
+width:21px;height:2px;border-radius:5px;
+background:var(--yellow);transition:.3s;
 }
-
-.menu-toggle.active span:nth-child(1){
-  transform:translateY(8px) rotate(45deg);
-}
+.menu-toggle.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu-toggle.active span:nth-child(2){opacity:0}
-.menu-toggle.active span:nth-child(3){
-  transform:translateY(-8px) rotate(-45deg);
-}
+.menu-toggle.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
 /* BUTTONS */
-
 .btn{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  background:var(--yellow);
-  color:#090909;
-  padding:12px 25px;
-  border:1px solid var(--yellow);
-  border-radius:13px;
-  font-weight:800;
-  transition:.25s;
+display:inline-flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+background:var(--yellow);
+color:#090909;
+padding:12px 25px;
+border:1px solid var(--yellow);
+border-radius:13px;
+font-weight:800;
+transition:.25s;
 }
-
 .btn:hover{
-  background:var(--gold);
-  border-color:var(--gold);
-  transform:translateY(-3px);
-  box-shadow:0 10px 30px rgba(255,229,0,.13);
+background:var(--gold);
+border-color:var(--gold);
+transform:translateY(-3px);
+box-shadow:0 10px 30px rgba(255,229,0,.13);
 }
-
 .btn-glass{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  padding:11px 20px;
-  border-radius:13px;
-  border:1px solid rgba(255,255,255,.2);
-  background:rgba(255,255,255,.06);
-  color:#fff;
-  backdrop-filter:blur(15px);
-  transition:.25s;
+display:inline-flex;
+justify-content:center;
+align-items:center;
+padding:11px 20px;
+border-radius:13px;
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.06);
+color:#fff;
+backdrop-filter:blur(15px);
+transition:.25s;
 }
-
 .btn-glass:hover{
-  background:rgba(255,229,0,.1);
-  border-color:var(--yellow);
-  color:var(--yellow);
-  transform:translateY(-3px);
+background:rgba(255,229,0,.1);
+border-color:var(--yellow);
+color:var(--yellow);
+transform:translateY(-3px);
 }
 
 /* HERO */
-
-.hero{
-  position:relative;
-  padding:110px 0 100px;
-  overflow:hidden;
-}
-
+.hero{position:relative;padding:110px 0 100px;overflow:hidden}
 .hero::before{
-  content:"";
-  position:absolute;
-  width:400px;
-  height:400px;
-  border-radius:50%;
-  background:rgba(255,229,0,.08);
-  filter:blur(100px);
-  top:0;
-  right:-180px;
-  pointer-events:none;
+content:"";
+position:absolute;
+width:400px;height:400px;border-radius:50%;
+background:rgba(255,229,0,.08);
+filter:blur(100px);
+top:0;right:-180px;pointer-events:none;
 }
-
 .hero::after{
-  content:"ESLO";
-  position:absolute;
-  left:-30px;
-  bottom:-100px;
-  font-family:"Readex Pro",sans-serif;
-  font-size:clamp(120px,25vw,280px);
-  font-weight:800;
-  color:rgba(255,255,255,.025);
-  pointer-events:none;
+content:"ESLO";
+position:absolute;
+left:-30px;bottom:-100px;
+font-family:"Readex Pro",sans-serif;
+font-size:clamp(120px,25vw,280px);
+font-weight:800;
+color:rgba(255,255,255,.025);
+pointer-events:none;
 }
-
 .hero-grid{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:50px;
-  position:relative;
-  z-index:1;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+align-items:center;
+gap:50px;
+position:relative;
+z-index:1;
 }
-
 .tag{
-  display:inline-block;
-  color:var(--yellow);
-  font-size:12px;
-  letter-spacing:2px;
-  padding:7px 14px;
-  border:1px solid rgba(255,229,0,.25);
-  background:rgba(255,229,0,.055);
-  border-radius:30px;
+display:inline-block;
+color:var(--yellow);
+font-size:12px;
+letter-spacing:2px;
+padding:7px 14px;
+border:1px solid rgba(255,229,0,.25);
+background:rgba(255,229,0,.055);
+border-radius:30px;
 }
-
-h1{
-  font-size:clamp(43px,7vw,76px);
-  margin:20px 0;
-}
-
-h1 span{
-  color:var(--yellow);
-  font-family:"Kalameh","Lalezar",sans-serif;
-}
-
-.hero p{
-  color:var(--gray);
-  max-width:580px;
-  margin-bottom:28px;
-}
-
-.hero-buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
+h1{font-size:clamp(43px,7vw,76px);margin:20px 0}
+h1 span{color:var(--yellow);font-family:"Kalameh","Lalezar",sans-serif}
+.hero p{color:var(--gray);max-width:580px;margin-bottom:28px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
 .hero-card{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-  border:1px solid rgba(255,229,0,.3);
-  border-radius:28px;
-  padding:42px 30px;
-  text-align:center;
-  backdrop-filter:blur(22px);
-  box-shadow:0 25px 80px #0008,inset 0 1px 0 #ffffff1c;
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+border:1px solid rgba(255,229,0,.3);
+border-radius:28px;
+padding:42px 30px;
+text-align:center;
+backdrop-filter:blur(22px);
+box-shadow:0 25px 80px #0008,inset 0 1px 0 #ffffff1c;
 }
-
 .hero-card::before{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  background:rgba(255,229,0,.12);
-  filter:blur(65px);
-  top:-70px;
-  right:-50px;
+content:"";
+position:absolute;
+width:180px;height:180px;
+background:rgba(255,229,0,.12);
+filter:blur(65px);
+top:-70px;right:-50px;
 }
-
 .hero-card strong{
-  position:relative;
-  display:block;
-  font-family:"Readex Pro",sans-serif;
-  font-size:clamp(48px,8vw,68px);
-  color:var(--yellow);
-  line-height:1.5;
+position:relative;
+display:block;
+font-family:"Readex Pro",sans-serif;
+font-size:clamp(48px,8vw,68px);
+color:var(--yellow);
+line-height:1.5;
 }
-
 .hero-card h2{position:relative;font-size:32px}
 .hero-card p{position:relative;margin:10px auto 0;font-size:14px}
 .hero-card-line{
-  width:55px;
-  height:3px;
-  border-radius:10px;
-  background:var(--yellow);
-  margin:18px auto 0;
+width:55px;height:3px;border-radius:10px;
+background:var(--yellow);margin:18px auto 0;
 }
 
 /* SECTIONS */
-
 section{padding:78px 0}
 .section-title{text-align:center;margin-bottom:40px}
 .section-title h2{font-size:36px}
 .section-title p{color:var(--gray);font-size:14px}
 
 /* CARDS */
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{
-  position:relative;
-  display:block;
-  overflow:hidden;
-  background:rgba(255,255,255,.045);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:28px;
-  backdrop-filter:blur(16px);
-  transition:.3s;
+position:relative;
+display:block;
+overflow:hidden;
+background:rgba(255,255,255,.045);
+border:1px solid var(--border);
+border-radius:20px;
+padding:28px;
+backdrop-filter:blur(16px);
+transition:.3s;
 }
-
 .card::before{
-  content:"";
-  position:absolute;
-  top:0;
-  right:0;
-  width:75px;
-  height:2px;
-  background:var(--yellow);
-  opacity:.7;
+content:"";
+position:absolute;
+top:0;right:0;
+width:75px;height:2px;
+background:var(--yellow);opacity:.7;
 }
-
 .card:hover{
-  border-color:rgba(255,229,0,.5);
-  transform:translateY(-7px);
-  background:rgba(255,255,255,.075);
-  box-shadow:0 18px 45px rgba(0,0,0,.3);
+border-color:rgba(255,229,0,.5);
+transform:translateY(-7px);
+background:rgba(255,255,255,.075);
+box-shadow:0 18px 45px rgba(0,0,0,.3);
 }
-
-.number{
-  color:var(--yellow);
-  font-size:27px;
-  font-weight:700;
-}
-
+.number{color:var(--yellow);font-size:27px;font-weight:700}
 .card h3{
-  font-family:"Kalameh","Lalezar",sans-serif;
-  font-size:25px;
-  margin:8px 0;
+font-family:"Kalameh","Lalezar",sans-serif;
+font-size:25px;margin:8px 0;
 }
-
 .card p{color:var(--gray);font-size:13px}
-.card-link{
-  display:inline-block;
-  margin-top:17px;
-  color:var(--yellow);
-  font-size:12px;
-  font-weight:700;
-}
-
+.card-link{display:inline-block;margin-top:17px;color:var(--yellow);font-size:12px;font-weight:700}
 .services{
-  background:rgba(255,255,255,.018);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+background:rgba(255,255,255,.018);
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
 }
-
 .service-card{min-height:215px}
 .service-card .number{
-  display:inline-flex;
-  width:48px;
-  height:48px;
-  align-items:center;
-  justify-content:center;
-  border-radius:14px;
-  background:rgba(255,229,0,.08);
-  border:1px solid rgba(255,229,0,.2);
+display:inline-flex;
+width:48px;height:48px;
+align-items:center;justify-content:center;
+border-radius:14px;
+background:rgba(255,229,0,.08);
+border:1px solid rgba(255,229,0,.2);
 }
-
 .why-content{
-  max-width:760px;
-  margin:auto;
-  text-align:center;
-  padding:42px 30px;
-  border-radius:24px;
+max-width:760px;margin:auto;text-align:center;
+padding:42px 30px;border-radius:24px;
 }
 .why-content h2{font-size:38px;margin-bottom:15px}
 .why-content p{color:var(--gray)}
-
 .cta{
-  text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,229,0,.13),transparent 65%),
-    rgba(255,255,255,.035);
-  border:1px solid rgba(255,229,0,.27);
-  border-radius:25px;
-  padding:55px 20px;
-  backdrop-filter:blur(18px);
+text-align:center;
+background:radial-gradient(ellipse at 50% 0%,rgba(255,229,0,.13),transparent 65%),rgba(255,255,255,.035);
+border:1px solid rgba(255,229,0,.27);
+border-radius:25px;
+padding:55px 20px;
+backdrop-filter:blur(18px);
 }
-
 .cta h2{font-size:35px;margin-bottom:12px}
 .cta p{color:var(--gray);margin-bottom:24px}
 
 /* COUNTDOWN */
-
-.countdown-section{
-  padding:80px 5%;
-  position:relative;
-  overflow:hidden;
-}
-
-.countdown-title{
-  text-align:center;
-  margin-bottom:40px;
-}
-
+.countdown-section{padding:80px 5%;position:relative;overflow:hidden}
+.countdown-title{text-align:center;margin-bottom:40px}
 .countdown-title span{
-  color:var(--yellow);
-  font-family:'Readex Pro',sans-serif;
-  font-size:13px;
-  letter-spacing:2px;
+color:var(--yellow);
+font-family:'Readex Pro',sans-serif;
+font-size:13px;letter-spacing:2px;
 }
-
-.countdown-title h2{
-  font-family:'Lalezar',sans-serif;
-  font-size:38px;
-  margin:10px 0 5px;
-}
-
+.countdown-title h2{font-family:'Lalezar',sans-serif;font-size:38px;margin:10px 0 5px}
 .countdown-title p{color:var(--gray);margin:0}
-
 .countdown-grid{
-  max-width:1000px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
+max-width:1000px;margin:auto;
+display:grid;grid-template-columns:repeat(2,1fr);gap:25px;
 }
-
 .countdown-card{
-  position:relative;
-  padding:35px 25px;
-  text-align:center;
-  border:1px solid rgba(255,229,0,.18);
-  border-radius:24px;
-  background:rgba(255,255,255,.045);
-  backdrop-filter:blur(16px);
-  box-shadow:0 15px 45px rgba(0,0,0,.25);
-  overflow:hidden;
-  transition:.3s;
+position:relative;padding:35px 25px;text-align:center;
+border:1px solid rgba(255,229,0,.18);
+border-radius:24px;background:rgba(255,255,255,.045);
+backdrop-filter:blur(16px);
+box-shadow:0 15px 45px rgba(0,0,0,.25);
+overflow:hidden;transition:.3s;
 }
-
-.countdown-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(255,229,0,.4);
-}
-
+.countdown-card:hover{transform:translateY(-5px);border-color:rgba(255,229,0,.4)}
 .countdown-card::before{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  border-radius:50%;
-  background:rgba(255,229,0,.08);
-  filter:blur(40px);
-  top:-80px;
-  right:-60px;
+content:"";position:absolute;width:180px;height:180px;
+border-radius:50%;background:rgba(255,229,0,.08);
+filter:blur(40px);top:-80px;right:-60px;
 }
-
-.countdown-label{
-  font-family:'Estedad',sans-serif;
-  font-size:18px;
-  font-weight:700;
-  position:relative;
-}
-
-.countdown-date{
-  color:var(--gray);
-  font-size:13px;
-  margin-top:7px;
-  position:relative;
-}
-
+.countdown-label{font-family:'Estedad',sans-serif;font-size:18px;font-weight:700;position:relative}
+.countdown-date{color:var(--gray);font-size:13px;margin-top:7px;position:relative}
 .countdown-number{margin:25px 0 10px;position:relative}
 .countdown-number span{
-  font-family:'Lalezar',sans-serif;
-  font-size:75px;
-  line-height:1;
-  color:var(--yellow);
-  text-shadow:0 0 25px rgba(255,229,0,.2);
+font-family:'Lalezar',sans-serif;font-size:75px;line-height:1;
+color:var(--yellow);text-shadow:0 0 25px rgba(255,229,0,.2);
 }
-.countdown-number small{
-  display:block;
-  color:var(--gray);
-  font-family:'Vazirmatn',sans-serif;
-  margin-top:5px;
-}
+.countdown-number small{display:block;color:var(--gray);font-family:'Vazirmatn',sans-serif;margin-top:5px}
 .countdown-text{color:var(--gray);font-size:14px;position:relative}
 
 /* WORD ROUTINE */
-
-.word-routine{
-  position:relative;
-  overflow:hidden;
-}
-
+.word-routine{position:relative;overflow:hidden}
 .word-routine::before{
-  content:"";
-  position:absolute;
-  width:300px;
-  height:300px;
-  background:rgba(255,229,0,.055);
-  filter:blur(100px);
-  top:10%;
-  right:-160px;
-  pointer-events:none;
+content:"";position:absolute;width:300px;height:300px;
+background:rgba(255,229,0,.055);filter:blur(100px);
+top:10%;right:-160px;pointer-events:none;
 }
-
 .routine-box{
-  position:relative;
-  max-width:1000px;
-  margin:auto;
-  padding:30px;
-  border:1px solid rgba(255,229,0,.23);
-  border-radius:25px;
-  background:rgba(255,255,255,.035);
-  backdrop-filter:blur(18px);
+position:relative;max-width:1000px;margin:auto;padding:30px;
+border:1px solid rgba(255,229,0,.23);
+border-radius:25px;background:rgba(255,255,255,.035);
+backdrop-filter:blur(18px);
 }
-
 .routine-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  margin-bottom:25px;
+display:flex;justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:15px;margin-bottom:25px;
 }
-
-.routine-label{
-  color:var(--yellow);
-  font-family:"Readex Pro",sans-serif;
-  font-size:12px;
-  letter-spacing:1px;
-}
-
-.routine-date{
-  color:var(--gray);
-  font-size:12px;
-}
-
-.routine-summary{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:25px;
-}
-
+.routine-label{color:var(--yellow);font-family:"Readex Pro",sans-serif;font-size:12px;letter-spacing:1px}
+.routine-date{color:var(--gray);font-size:12px}
+.routine-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:25px}
 .routine-stat{
-  padding:17px 12px;
-  text-align:center;
-  border:1px solid var(--border);
-  border-radius:16px;
-  background:rgba(255,255,255,.035);
+padding:17px 12px;text-align:center;
+border:1px solid var(--border);border-radius:16px;
+background:rgba(255,255,255,.035);
 }
-
 .routine-stat strong{
-  display:block;
-  font-family:"Readex Pro",sans-serif;
-  font-size:27px;
-  color:var(--yellow);
+display:block;font-family:"Readex Pro",sans-serif;
+font-size:27px;color:var(--yellow);
 }
-
-.routine-stat span{
-  font-size:12px;
-  color:var(--gray);
-}
-
+.routine-stat span{font-size:12px;color:var(--gray)}
 .progress-area{margin-bottom:28px}
-.progress-info{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:12px;
-  margin-bottom:9px;
-}
-
+.progress-info{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:9px}
 .progress-info span:last-child{color:var(--yellow)}
-
-.progress-track{
-  height:10px;
-  background:rgba(255,255,255,.09);
-  border-radius:20px;
-  overflow:hidden;
-}
-
+.progress-track{height:10px;background:rgba(255,255,255,.09);border-radius:20px;overflow:hidden}
 .progress-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--gold),var(--yellow));
-  border-radius:20px;
-  transition:width .35s;
+height:100%;width:0%;
+background:linear-gradient(90deg,var(--gold),var(--yellow));
+border-radius:20px;transition:width .35s;
 }
-
-.word-columns{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-
+.word-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .word-group{
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:18px;
-  background:rgba(255,255,255,.025);
+border:1px solid var(--border);border-radius:18px;
+padding:18px;background:rgba(255,255,255,.025);
 }
-
 .word-group-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding-bottom:13px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:12px;
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding-bottom:13px;
+border-bottom:1px solid var(--border);margin-bottom:12px;
 }
-
 .word-group-title h3{font-size:23px}
-.word-group-title span{
-  font-family:"Readex Pro",sans-serif;
-  color:var(--yellow);
-  font-size:11px;
-}
-
-.word-list{
-  display:grid;
-  gap:9px;
-}
-
+.word-group-title span{font-family:"Readex Pro",sans-serif;color:var(--yellow);font-size:11px}
+.word-list{display:grid;gap:9px}
 .word-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;
-  background:rgba(255,255,255,.025);
-  transition:.2s;
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding:12px;border:1px solid rgba(255,255,255,.08);
+border-radius:12px;background:rgba(255,255,255,.025);transition:.2s;
 }
-
-.word-item.done{
-  border-color:rgba(255,229,0,.35);
-  background:rgba(255,229,0,.055);
-}
-
+.word-item.done{border-color:rgba(255,229,0,.35);background:rgba(255,229,0,.055)}
 .word-content{min-width:0}
 .word-content strong{
-  display:block;
-  font-family:"Readex Pro","Vazirmatn",sans-serif;
-  font-size:14px;
-  color:var(--white);
-  direction:auto;
-  overflow-wrap:anywhere;
+display:block;font-family:"Readex Pro","Vazirmatn",sans-serif;
+font-size:14px;color:var(--white);direction:auto;overflow-wrap:anywhere;
 }
-
-.word-content small{
-  display:block;
-  color:var(--gray);
-  font-size:11px;
-  margin-top:3px;
-}
-
-.word-check{
-  flex-shrink:0;
-  width:23px;
-  height:23px;
-  accent-color:var(--yellow);
-  cursor:pointer;
-}
-
-.routine-note{
-  text-align:center;
-  color:var(--gray);
-  font-size:11px;
-  margin-top:20px;
-}
-
-body.light .routine-box,
-body.light .word-group,
-body.light .routine-stat{
-  background:rgba(255,255,255,.75);
-}
-
-body.light .word-item{
-  background:rgba(0,0,0,.025);
-}
-
+.word-content small{display:block;color:var(--gray);font-size:11px;margin-top:3px}
+.word-check{flex-shrink:0;width:23px;height:23px;accent-color:var(--yellow);cursor:pointer}
+.routine-note{text-align:center;color:var(--gray);font-size:11px;margin-top:20px}
+body.light .routine-box,body.light .word-group,body.light .routine-stat{background:rgba(255,255,255,.75)}
+body.light .word-item{background:rgba(0,0,0,.025)}
 body.light .word-content strong{color:#17191D}
 body.light .progress-track{background:rgba(0,0,0,.1)}
 
 /* FOOTER */
-
 footer{
-  border-top:1px solid var(--border);
-  padding:32px 0;
-  text-align:center;
-  color:var(--gray);
-  font-size:12px;
-  background:rgba(0,0,0,.2);
+border-top:1px solid var(--border);
+padding:32px 0;text-align:center;
+color:var(--gray);font-size:12px;background:rgba(0,0,0,.2);
 }
-
-footer strong{
-  color:var(--yellow);
-  font-family:"Readex Pro",sans-serif;
-}
-
+footer strong{color:var(--yellow);font-family:"Readex Pro",sans-serif}
 .footer-links{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin:13px 0;
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:18px;margin:13px 0;
 }
-
 .footer-links a{color:#aaa;transition:.2s}
 .footer-links a:hover{color:var(--yellow)}
 
 /* LIGHT THEME */
-
 body.light{
-  --bg:#F3F4F6;
-  --surface:rgba(255,255,255,.7);
-  --white:#17191D;
-  --gray:#626873;
-  --border:rgba(20,25,35,.13);
-  color:var(--white);
-  background:var(--bg);
+--bg:#F3F4F6;
+--surface:rgba(255,255,255,.7);
+--white:#17191D;
+--gray:#626873;
+--border:rgba(20,25,35,.13);
+color:var(--white);background:var(--bg);
 }
-
 body.light header{background:rgba(245,246,248,.92)}
 body.light .nav nav a{color:#333}
 body.light .nav nav a.nav-highlight{color:#111}
-
-body.light .glass,
-body.light .card{
-  background:rgba(255,255,255,.76);
-  box-shadow:0 12px 35px rgba(0,0,0,.06);
+body.light .glass,body.light .card{
+background:rgba(255,255,255,.76);
+box-shadow:0 12px 35px rgba(0,0,0,.06);
 }
-
-body.light .hero-card{
-  background:linear-gradient(145deg,#fff,#eceef1);
-}
-
+body.light .hero-card{background:linear-gradient(145deg,#fff,#eceef1)}
 body.light .services{background:rgba(0,0,0,.025)}
 body.light footer{background:rgba(255,255,255,.5)}
 body.light .footer-links a{color:#555}
-
 body.light .btn-glass{
-  color:#222;
-  border-color:rgba(0,0,0,.2);
-  background:rgba(255,255,255,.65);
+color:#222;border-color:rgba(0,0,0,.2);
+background:rgba(255,255,255,.65);
 }
-
 body.light .nav nav{background:rgba(255,255,255,.98)}
-body.light .nav nav a{color:#333}
 
 /* RESPONSIVE */
-
-@media(max-width:900px){
-  .hero-grid{gap:30px}
-}
-
+@media(max-width:900px){.hero-grid{gap:30px}}
 @media(max-width:760px){
-  .header-tools{margin-right:auto}
-  .nav{gap:9px;min-height:72px;padding:10px 0}
-  .logo{font-size:22px}
-  .logo img{width:42px;height:42px}
-  .menu-toggle{display:flex}
-
-  .nav nav{
-    position:absolute;
-    top:calc(100% + 8px);
-    right:5%;
-    left:5%;
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:7px;
-    padding:14px;
-    border:1px solid rgba(255,229,0,.22);
-    border-radius:18px;
-    background:rgba(12,14,17,.97);
-    backdrop-filter:blur(24px);
-    box-shadow:0 20px 50px rgba(0,0,0,.55);
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(-10px);
-    transition:.25s ease;
-  }
-
-  .nav nav.open{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-  }
-
-  .nav nav a{
-    display:block;
-    padding:11px 14px;
-    border:1px solid rgba(255,255,255,.06);
-    border-radius:11px;
-    font-size:13px;
-  }
-
-  .nav nav a.nav-highlight{
-    text-align:center;
-    margin-top:4px;
-  }
-
-  .hero-grid{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  .hero{padding:65px 0}
-  h1{font-size:48px}
-  .hero-card{padding:32px 20px}
-  section{padding:60px 0}
-  .section-title h2{font-size:31px}
-  .countdown-grid{grid-template-columns:1fr}
-  .countdown-title h2{font-size:31px}
-  .countdown-number span{font-size:65px}
-  .word-columns{grid-template-columns:1fr}
-  .routine-box{padding:18px}
-  .routine-summary{gap:7px}
-  .routine-stat{padding:13px 5px}
-  .routine-stat strong{font-size:22px}
-  .routine-stat span{font-size:10px}
+.header-tools{margin-right:auto}
+.nav{gap:9px;min-height:72px;padding:10px 0}
+.logo{font-size:22px}
+.logo img{width:42px;height:42px}
+.menu-toggle{display:flex}
+.nav nav{
+position:absolute;top:calc(100% + 8px);right:5%;left:5%;
+display:flex;flex-direction:column;align-items:stretch;gap:7px;
+padding:14px;border:1px solid rgba(255,229,0,.22);
+border-radius:18px;background:rgba(12,14,17,.97);
+backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.55);
+opacity:0;visibility:hidden;transform:translateY(-10px);transition:.25s ease;
 }
-
+.nav nav.open{opacity:1;visibility:visible;transform:translateY(0)}
+.nav nav a{
+display:block;padding:11px 14px;border:1px solid rgba(255,255,255,.06);
+border-radius:11px;font-size:13px;
+}
+.nav nav a.nav-highlight{text-align:center;margin-top:4px}
+.hero-grid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.hero{padding:65px 0}
+h1{font-size:48px}
+.hero-card{padding:32px 20px}
+section{padding:60px 0}
+.section-title h2{font-size:31px}
+.countdown-grid{grid-template-columns:1fr}
+.countdown-title h2{font-size:31px}
+.countdown-number span{font-size:65px}
+.word-columns{grid-template-columns:1fr}
+.routine-box{padding:18px}
+.routine-summary{gap:7px}
+.routine-stat{padding:13px 5px}
+.routine-stat strong{font-size:22px}
+.routine-stat span{font-size:10px}
+}
 @media(min-width:761px){
-  .nav nav{
-    opacity:1;
-    visibility:visible;
-    transform:none;
-  }
+.nav nav{opacity:1;visibility:visible;transform:none}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    transition:none!important;
-  }
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container nav">
+<div class="container nav">
+<a class="logo" href="./">
+<img src="eslo-logo.png" alt="لوگوی آکادمی اسلو" onerror="this.style.display='none'">
+ESLO ACADEMY
+</a>
 
-    <a class="logo" href="./">
-      <img src="eslo-logo.png" alt="لوگوی آکادمی اسلو"
-           onerror="this.style.display='none'">
-      ESLO ACADEMY
-    </a>
+<div class="header-tools">
+<button id="themeToggle" class="tool-btn" type="button" aria-label="تغییر تم">☀️</button>
+<button id="langToggle" class="tool-btn" type="button">EN</button>
+</div>
 
-    <div class="header-tools">
-      <button id="themeToggle" class="tool-btn" type="button" aria-label="تغییر تم">☀️</button>
-      <button id="langToggle" class="tool-btn" type="button">EN</button>
-    </div>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainMenu">
+<span></span><span></span><span></span>
+</button>
 
-    <button class="menu-toggle" id="menuToggle"
-      type="button" aria-label="باز کردن منو"
-      aria-expanded="false" aria-controls="mainMenu">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav id="mainMenu">
-      <a href="./">خانه</a>
-      <a href="ensani-counseling/">مشاوره</a>
-      <a href="rank-estimate/">تخمین تراز</a>
-      <a href="advisors/">مشاوران</a>
-      <a href="about/">درباره ما</a>
-      <a class="nav-highlight" href="register/">ثبت‌نام</a>
-    </nav>
-
-  </div>
+<nav id="mainMenu">
+<a href="./">خانه</a>
+<a href="ensani-counseling/">مشاوره</a>
+<a href="rank-estimate/">تخمین تراز</a>
+<a href="advisors/">مشاوران</a>
+<a href="about/">درباره ما</a>
+<a class="nav-highlight" href="register/">ثبت‌نام</a>
+</nav>
+</div>
 </header>
 
 <main>
-
-<!-- HERO -->
-
 <div class="hero">
-  <div class="container hero-grid">
-
-    <div>
-      <div class="tag">WELCOME TO ESLO ACADEMY</div>
-
-      <h1>
-        مسیر موفقیتت را<br>
-        <span>هوشمندانه</span> بساز.
-      </h1>
-
-      <p>
-        در آکادمی اسلو، برای رسیدن به اهداف تحصیلی‌ات
-        برنامه‌ریزی کن، یاد بگیر و با انگیزه پیش برو.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn" href="register/">شروع ثبت‌نام</a>
-        <a class="btn-glass" href="rank-estimate/">تخمین تراز کنکور</a>
-      </div>
-    </div>
-
-    <div class="hero-card">
-      <strong>ESLO.</strong>
-      <h2 class="special-title">آکادمی اسلو</h2>
-      <p>برنامه‌ریزی، آموزش و همراهی در مسیر موفقیت</p>
-      <div class="hero-card-line"></div>
-    </div>
-
-  </div>
+<div class="container hero-grid">
+<div>
+<div class="tag">WELCOME TO ESLO ACADEMY</div>
+<h1>مسیر موفقیتت را<br><span>هوشمندانه</span> بساز.</h1>
+<p>در آکادمی اسلو، برای رسیدن به اهداف تحصیلی‌ات برنامه‌ریزی کن، یاد بگیر و با انگیزه پیش برو.</p>
+<div class="hero-buttons">
+<a class="btn" href="register/">شروع ثبت‌نام</a>
+<a class="btn-glass" href="rank-estimate/">تخمین تراز کنکور</a>
+</div>
+</div>
+<div class="hero-card">
+<strong>ESLO.</strong>
+<h2 class="special-title">آکادمی اسلو</h2>
+<p>برنامه‌ریزی، آموزش و همراهی در مسیر موفقیت</p>
+<div class="hero-card-line"></div>
+</div>
+</div>
 </div>
 
-<!-- COUNTDOWN -->
-
 <section class="countdown-section">
-  <div class="countdown-title">
-    <span>ESLO COUNTDOWN</span>
-    <h2>روزشمار کنکور</h2>
-    <p>تا مهم‌ترین روزهای پیش رو</p>
-  </div>
-
-  <div class="countdown-grid">
-
-    <div class="countdown-card">
-      <div class="countdown-label">کنکور فرهنگیان</div>
-      <div class="countdown-date">اردیبهشت ۱۴۰۶</div>
-      <div class="countdown-number">
-        <span id="farhangianDays">---</span>
-        <small>روز</small>
-      </div>
-      <div class="countdown-text">تا کنکور فرهنگیان</div>
-    </div>
-
-    <div class="countdown-card">
-      <div class="countdown-label">کنکور سراسری انسانی</div>
-      <div class="countdown-date">تیر ۱۴۰۶</div>
-      <div class="countdown-number">
-        <span id="nationalDays">---</span>
-        <small>روز</small>
-      </div>
-      <div class="countdown-text">تا کنکور سراسری</div>
-    </div>
-
-  </div>
+<div class="countdown-title">
+<span>ESLO COUNTDOWN</span>
+<h2>روزشمار کنکور</h2>
+<p>تا مهم‌ترین روزهای پیش رو</p>
+</div>
+<div class="countdown-grid">
+<div class="countdown-card">
+<div class="countdown-label">کنکور فرهنگیان</div>
+<div class="countdown-date">اردیبهشت ۱۴۰۶</div>
+<div class="countdown-number"><span id="farhangianDays">---</span><small>روز</small></div>
+<div class="countdown-text">تا کنکور فرهنگیان</div>
+</div>
+<div class="countdown-card">
+<div class="countdown-label">کنکور سراسری انسانی</div>
+<div class="countdown-date">تیر ۱۴۰۶</div>
+<div class="countdown-number"><span id="nationalDays">---</span><small>روز</small></div>
+<div class="countdown-text">تا کنکور سراسری</div>
+</div>
+</div>
 </section>
-
-<!-- DAILY WORD ROUTINE -->
 
 <section class="word-routine" id="word-routine">
-  <div class="container">
+<div class="container">
+<div class="section-title">
+<span class="routine-label">ESLO WORD ROUTINE</span>
+<h2>روتین واژگان روزانه</h2>
+<p>هر روز ۲۰ واژه؛ قدمی کوچک برای پیشرفتی بزرگ.</p>
+</div>
 
-    <div class="section-title">
-      <span class="routine-label">ESLO WORD ROUTINE</span>
-      <h2>روتین واژگان روزانه</h2>
-      <p>هر روز ۲۰ واژه؛ قدمی کوچک برای پیشرفتی بزرگ.</p>
-    </div>
+<div class="routine-box">
+<div class="routine-top">
+<div>
+<div class="routine-label">DAILY VOCABULARY</div>
+<h3 class="special-title">برنامه امروز تو</h3>
+</div>
+<div class="routine-date" id="routineDate">امروز</div>
+</div>
 
-    <div class="routine-box">
+<div class="routine-summary">
+<div class="routine-stat"><strong id="englishDone">۰/۱۰</strong><span>واژه انگلیسی</span></div>
+<div class="routine-stat"><strong id="arabicDone">۰/۱۰</strong><span>واژه عربی</span></div>
+<div class="routine-stat"><strong id="totalDone">۰/۲۰</strong><span>مجموع مطالعه</span></div>
+</div>
 
-      <div class="routine-top">
-        <div>
-          <div class="routine-label">DAILY VOCABULARY</div>
-          <h3 class="special-title">برنامه امروز تو</h3>
-        </div>
-        <div class="routine-date" id="routineDate">امروز</div>
-      </div>
+<div class="progress-area">
+<div class="progress-info"><span>پیشرفت روزانه</span><span id="progressPercent">۰٪</span></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
 
-      <div class="routine-summary">
-        <div class="routine-stat">
-          <strong id="englishDone">۰/۱۰</strong>
-          <span>واژه انگلیسی</span>
-        </div>
-        <div class="routine-stat">
-          <strong id="arabicDone">۰/۱۰</strong>
-          <span>واژه عربی</span>
-        </div>
-        <div class="routine-stat">
-          <strong id="totalDone">۰/۲۰</strong>
-          <span>مجموع مطالعه</span>
-        </div>
-      </div>
+<div class="word-columns">
+<div class="word-group">
+<div class="word-group-title"><h3>واژگان انگلیسی</h3><span>ENGLISH · 10</span></div>
+<div class="word-list" id="englishWords"></div>
+</div>
+<div class="word-group">
+<div class="word-group-title"><h3>واژگان عربی</h3><span>ARABIC · 10</span></div>
+<div class="word-list" id="arabicWords"></div>
+</div>
+</div>
 
-      <div class="progress-area">
-        <div class="progress-info">
-          <span>پیشرفت روزانه</span>
-          <span id="progressPercent">۰٪</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-
-      <div class="word-columns">
-
-        <div class="word-group">
-          <div class="word-group-title">
-            <h3>واژگان انگلیسی</h3>
-            <span>ENGLISH · 10</span>
-          </div>
-          <div class="word-list" id="englishWords"></div>
-        </div>
-
-        <div class="word-group">
-          <div class="word-group-title">
-            <h3>واژگان عربی</h3>
-            <span>ARABIC · 10</span>
-          </div>
-          <div class="word-list" id="arabicWords"></div>
-        </div>
-
-      </div>
-
-      <p class="routine-note">
-        فهرست واژگان به‌زودی توسط آکادمی اسلو منتشر می‌شود.
-      </p>
-
-    </div>
-  </div>
+<p class="routine-note" id="routineNote">واژگان روزانه توسط آکادمی اسلو منتشر می‌شود.</p>
+</div>
+</div>
 </section>
-
-<!-- THREE STEPS -->
 
 <section>
-  <div class="container">
-
-    <div class="section-title">
-      <h2>سه قدم تا پیشرفت</h2>
-      <p>هر موفقیت بزرگی از یک شروع درست آغاز می‌شود.</p>
-    </div>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="number">01</div>
-        <h3>یادگیری</h3>
-        <p>مفاهیم را اصولی یاد بگیر و پایه‌های علمی خودت را تقویت کن.</p>
-      </div>
-
-      <div class="card">
-        <div class="number">02</div>
-        <h3>برنامه‌ریزی</h3>
-        <p>با برنامه‌ای منظم و هدفمند، مسیر پیشرفتت را مشخص کن.</p>
-      </div>
-
-      <div class="card">
-        <div class="number">03</div>
-        <h3>دستیابی</h3>
-        <p>با استمرار و تلاش، قدم‌به‌قدم به هدف‌هایت نزدیک شو.</p>
-      </div>
-
-    </div>
-  </div>
+<div class="container">
+<div class="section-title">
+<h2>سه قدم تا پیشرفت</h2>
+<p>هر موفقیت بزرگی از یک شروع درست آغاز می‌شود.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="number">01</div><h3>یادگیری</h3><p>مفاهیم را اصولی یاد بگیر و پایه‌های علمی خودت را تقویت کن.</p></div>
+<div class="card"><div class="number">02</div><h3>برنامه‌ریزی</h3><p>با برنامه‌ای منظم و هدفمند، مسیر پیشرفتت را مشخص کن.</p></div>
+<div class="card"><div class="number">03</div><h3>دستیابی</h3><p>با استمرار و تلاش، قدم‌به‌قدم به هدف‌هایت نزدیک شو.</p></div>
+</div>
+</div>
 </section>
-
-<!-- SERVICES -->
 
 <section class="services">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>خدمات آکادمی اسلو</h2>
-      <p>تمام امکانات آکادمی در دسترس توست.</p>
-    </div>
-
-    <div class="cards">
-
-      <a class="card service-card" href="ensani-counseling/">
-        <div class="number">01</div>
-        <h3>مشاوره انسانی</h3>
-        <p>برنامه‌ریزی و همراهی تحصیلی ویژه دانش‌آموزان انسانی.</p>
-        <span class="card-link">مشاهده صفحه ←</span>
-      </a>
-
-      <a class="card service-card" href="rank-estimate/">
-        <div class="number">02</div>
-        <h3>تخمین تراز کنکور</h3>
-        <p>درصدها و نمراتت را وارد کن و شاخص آزمایشی عملکردت را مشاهده کن.</p>
-        <span class="card-link">ورود به تخمین تراز ←</span>
-      </a>
-
-      <a class="card service-card" href="advisors/">
-        <div class="number">03</div>
-        <h3>تیم مشاوران</h3>
-        <p>آشنایی با مشاوران و اعضای مجموعه آکادمی اسلو.</p>
-        <span class="card-link">مشاهده مشاوران ←</span>
-      </a>
-
-      <a class="card service-card" href="about/">
-        <div class="number">04</div>
-        <h3>درباره آکادمی</h3>
-        <p>با اهداف، ارزش‌ها و مسیر فعالیت مجموعه آشنا شو.</p>
-        <span class="card-link">درباره ما ←</span>
-      </a>
-
-      <a class="card service-card" href="register/">
-        <div class="number">05</div>
-        <h3>ثبت‌نام در آکادمی</h3>
-        <p>برای شروع مسیر آموزشی و دریافت خدمات، فرم ثبت‌نام را تکمیل کن.</p>
-        <span class="card-link">شروع ثبت‌نام ←</span>
-      </a>
-
-    </div>
-  </div>
+<div class="container">
+<div class="section-title">
+<h2>خدمات آکادمی اسلو</h2>
+<p>تمام امکانات آکادمی در دسترس توست.</p>
+</div>
+<div class="cards">
+<a class="card service-card" href="ensani-counseling/"><div class="number">01</div><h3>مشاوره انسانی</h3><p>برنامه‌ریزی و همراهی تحصیلی ویژه دانش‌آموزان انسانی.</p><span class="card-link">مشاهده صفحه ←</span></a>
+<a class="card service-card" href="rank-estimate/"><div class="number">02</div><h3>تخمین تراز کنکور</h3><p>درصدها و نمراتت را وارد کن و شاخص آزمایشی عملکردت را مشاهده کن.</p><span class="card-link">ورود به تخمین تراز ←</span></a>
+<a class="card service-card" href="advisors/"><div class="number">03</div><h3>تیم مشاوران</h3><p>آشنایی با مشاوران و اعضای مجموعه آکادمی اسلو.</p><span class="card-link">مشاهده مشاوران ←</span></a>
+<a class="card service-card" href="about/"><div class="number">04</div><h3>درباره آکادمی</h3><p>با اهداف، ارزش‌ها و مسیر فعالیت مجموعه آشنا شو.</p><span class="card-link">درباره ما ←</span></a>
+<a class="card service-card" href="register/"><div class="number">05</div><h3>ثبت‌نام در آکادمی</h3><p>برای شروع مسیر آموزشی و دریافت خدمات، فرم ثبت‌نام را تکمیل کن.</p><span class="card-link">شروع ثبت‌نام ←</span></a>
+</div>
+</div>
 </section>
-
-<!-- WHY ESLO -->
 
 <section class="why">
-  <div class="container">
-    <div class="why-content glass">
-      <h2>چرا آکادمی اسلو؟</h2>
-      <p>
-        ما باور داریم موفقیت فقط با تلاش به دست نمی‌آید؛
-        داشتن هدف روشن، برنامه مناسب و استمرار نیز اهمیت زیادی دارد.
-        آکادمی اسلو تلاش می‌کند در این مسیر همراه دانش‌آموزان باشد.
-      </p>
-    </div>
-  </div>
+<div class="container">
+<div class="why-content glass">
+<h2>چرا آکادمی اسلو؟</h2>
+<p>ما باور داریم موفقیت فقط با تلاش به دست نمی‌آید؛ داشتن هدف روشن، برنامه مناسب و استمرار نیز اهمیت زیادی دارد. آکادمی اسلو تلاش می‌کند در این مسیر همراه دانش‌آموزان باشد.</p>
+</div>
+</div>
 </section>
-
-<!-- CTA -->
 
 <section>
-  <div class="container">
-    <div class="cta">
-      <h2>آماده شروعی متفاوت هستی؟</h2>
-      <p>قدم اول را بردار و مسیرت را با آکادمی اسلو آغاز کن.</p>
-      <a class="btn" href="register/">ورود به صفحه ثبت‌نام</a>
-      <a class="btn-glass" href="rank-estimate/">تخمین تراز</a>
-    </div>
-  </div>
+<div class="container">
+<div class="cta">
+<h2>آماده شروعی متفاوت هستی؟</h2>
+<p>قدم اول را بردار و مسیرت را با آکادمی اسلو آغاز کن.</p>
+<a class="btn" href="register/">ورود به صفحه ثبت‌نام</a>
+<a class="btn-glass" href="rank-estimate/">تخمین تراز</a>
+</div>
+</div>
 </section>
-
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container">
-    <strong>ESLO ACADEMY</strong>
-
-    <div class="footer-links">
-      <a href="./">خانه</a>
-      <a href="register/">ثبت‌نام</a>
-      <a href="rank-estimate/">تخمین تراز</a>
-      <a href="advisors/">مشاوران</a>
-      <a href="about/">درباره ما</a>
-    </div>
-
-    <p>تمام حقوق برای آکادمی اسلو محفوظ است.</p>
-  </div>
+<div class="container">
+<strong>ESLO ACADEMY</strong>
+<div class="footer-links">
+<a href="./">خانه</a>
+<a href="register/">ثبت‌نام</a>
+<a href="rank-estimate/">تخمین تراز</a>
+<a href="advisors/">مشاوران</a>
+<a href="about/">درباره ما</a>
+</div>
+<p>تمام حقوق برای آکادمی اسلو محفوظ است.</p>
+</div>
 </footer>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCy0VxR4lHf9iafhExY_U3y7gNEuJmswgU",
+  authDomain: "eslo-academy.firebaseapp.com",
+  databaseURL: "https://eslo-academy-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "eslo-academy",
+  storageBucket: "eslo-academy.firebasestorage.app",
+  messagingSenderId: "13436922608",
+  appId: "1:13436922608:web:4a69962ec3614f8cc77035",
+  measurementId: "G-9F1JVWKJX1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
 /* MOBILE MENU */
-
 const menuToggle = document.getElementById("menuToggle");
 const mainMenu = document.getElementById("mainMenu");
 
@@ -1262,13 +774,9 @@ function closeMenu(){
 
 menuToggle.addEventListener("click",function(){
   const isOpen = mainMenu.classList.toggle("open");
-
   menuToggle.classList.toggle("active",isOpen);
   menuToggle.setAttribute("aria-expanded",String(isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "بستن منو" : "باز کردن منو"
-  );
+  menuToggle.setAttribute("aria-label",isOpen ? "بستن منو" : "باز کردن منو");
 });
 
 mainMenu.querySelectorAll("a").forEach(function(link){
@@ -1276,59 +784,46 @@ mainMenu.querySelectorAll("a").forEach(function(link){
 });
 
 document.addEventListener("click",function(event){
-  if(
-    !mainMenu.contains(event.target) &&
-    !menuToggle.contains(event.target)
-  ){
+  if(!mainMenu.contains(event.target) && !menuToggle.contains(event.target)){
     closeMenu();
   }
 });
 
 document.addEventListener("keydown",function(event){
-  if(event.key === "Escape"){
-    closeMenu();
-  }
+  if(event.key === "Escape") closeMenu();
 });
 
 window.addEventListener("resize",function(){
-  if(window.innerWidth > 760){
-    closeMenu();
-  }
+  if(window.innerWidth > 760) closeMenu();
 });
 
 /* COUNTDOWN */
-
 function updateCountdown(){
-
   const now = new Date();
   const farhangianDate = new Date("2027-04-30T08:00:00");
   const nationalDate = new Date("2027-07-02T08:00:00");
 
   function getDays(target){
-    const diff = target - now;
+    const diff = target.getTime() - now.getTime();
     return Math.max(0,Math.ceil(diff/(1000*60*60*24)));
   }
 
   document.getElementById("farhangianDays").textContent =
-    getDays(farhangianDate);
+    getDays(farhangianDate).toLocaleString("fa-IR");
 
   document.getElementById("nationalDays").textContent =
-    getDays(nationalDate);
+    getDays(nationalDate).toLocaleString("fa-IR");
 }
 
 updateCountdown();
 setInterval(updateCountdown,60000);
 
 /* THEME */
-
 const themeToggle = document.getElementById("themeToggle");
 
 function setTheme(theme){
   document.body.classList.toggle("light",theme==="light");
-
-  themeToggle.textContent =
-    theme==="light" ? "🌙" : "☀️";
-
+  themeToggle.textContent = theme==="light" ? "🌙" : "☀️";
   localStorage.setItem("eslo-theme",theme);
 }
 
@@ -1340,50 +835,19 @@ themeToggle.addEventListener("click",function(){
   setTheme(isLight ? "dark" : "light");
 });
 
-/* DAILY WORD ROUTINE */
+/* DAILY VOCABULARY */
+const today = new Date();
+const todayKey = [
+  today.getFullYear(),
+  String(today.getMonth()+1).padStart(2,"0"),
+  String(today.getDate()).padStart(2,"0")
+].join("-");
 
-/*
-  بعداً واژه‌ها را در همین دو آرایه وارد می‌کنیم.
-
-  ساختار هر واژه:
-  {word:"واژه", meaning:"معنی", translation:"ترجمه"}
-*/
-
-const englishVocabulary = [
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""}
-];
-
-const arabicVocabulary = [
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""},
-  {word:"",meaning:"",translation:""}
-];
-
-const routineDate = new Date().toLocaleDateString("fa-IR");
-document.getElementById("routineDate").textContent =
-  "تاریخ امروز: " + routineDate;
-
-/* تاریخ میلادی برای کلید ذخیره‌سازی روزانه */
-const todayKey = new Date().toISOString().slice(0,10);
 const storageKey = "eslo-word-progress-" + todayKey;
 
 let wordProgress = {};
+let englishVocabulary = [];
+let arabicVocabulary = [];
 
 try{
   wordProgress = JSON.parse(localStorage.getItem(storageKey)) || {};
@@ -1391,18 +855,28 @@ try{
   wordProgress = {};
 }
 
+document.getElementById("routineDate").textContent =
+  "تاریخ امروز: " + today.toLocaleDateString("fa-IR");
+
 function saveWordProgress(){
   localStorage.setItem(storageKey,JSON.stringify(wordProgress));
 }
 
+/* RENDER WORDS */
 function renderWords(words,containerId,language){
-
   const container = document.getElementById(containerId);
   container.innerHTML = "";
 
-  words.forEach(function(item,index){
+  if(!words.length){
+    const empty = document.createElement("p");
+    empty.className = "routine-note";
+    empty.textContent = "واژگانی برای نمایش منتشر نشده است.";
+    container.appendChild(empty);
+    return;
+  }
 
-    const key = language + "-" + index;
+  words.slice(0,10).forEach(function(item){
+    const key = language + "-" + item.id;
     const isDone = wordProgress[key] === true;
 
     const row = document.createElement("div");
@@ -1412,11 +886,10 @@ function renderWords(words,containerId,language){
     content.className = "word-content";
 
     const word = document.createElement("strong");
-    word.textContent = item.word || "واژه " + (index+1);
+    word.textContent = item.word || "";
 
     const meaning = document.createElement("small");
-    meaning.textContent =
-      item.meaning || "معنی و توضیحات به‌زودی اضافه می‌شود";
+    meaning.textContent = item.meaning || "";
 
     content.appendChild(word);
     content.appendChild(meaning);
@@ -1428,10 +901,9 @@ function renderWords(words,containerId,language){
     checkbox.setAttribute("aria-label","علامت‌زدن واژه به‌عنوان مطالعه‌شده");
 
     checkbox.addEventListener("change",function(){
-
-      wordProgress[key] = checkbox.checked;
-
-      if(!checkbox.checked){
+      if(checkbox.checked){
+        wordProgress[key] = true;
+      }else{
         delete wordProgress[key];
       }
 
@@ -1446,47 +918,77 @@ function renderWords(words,containerId,language){
   });
 }
 
+/* PROGRESS */
 function updateWordProgress(){
-
   let englishCount = 0;
   let arabicCount = 0;
 
-  englishVocabulary.forEach(function(item,index){
-    if(wordProgress["english-"+index]){
-      englishCount++;
-    }
+  englishVocabulary.slice(0,10).forEach(function(item){
+    if(wordProgress["english-"+item.id]) englishCount++;
   });
 
-  arabicVocabulary.forEach(function(item,index){
-    if(wordProgress["arabic-"+index]){
-      arabicCount++;
-    }
+  arabicVocabulary.slice(0,10).forEach(function(item){
+    if(wordProgress["arabic-"+item.id]) arabicCount++;
   });
 
   const total = englishCount + arabicCount;
   const percent = Math.round((total/20)*100);
 
   document.getElementById("englishDone").textContent =
-    englishCount + "/10";
+    englishCount.toLocaleString("fa-IR") + "/۱۰";
 
   document.getElementById("arabicDone").textContent =
-    arabicCount + "/10";
+    arabicCount.toLocaleString("fa-IR") + "/۱۰";
 
   document.getElementById("totalDone").textContent =
-    total + "/20";
+    total.toLocaleString("fa-IR") + "/۲۰";
 
   document.getElementById("progressPercent").textContent =
-    percent + "٪";
+    percent.toLocaleString("fa-IR") + "٪";
 
-  document.getElementById("progressFill").style.width =
-    percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
 }
 
-renderWords(englishVocabulary,"englishWords","english");
-renderWords(arabicVocabulary,"arabicWords","arabic");
-updateWordProgress();
+/* LOAD ENGLISH WORDS */
+onValue(ref(db,"vocabulary/english"),function(snapshot){
+  const data = snapshot.val() || {};
+
+  englishVocabulary = Object.entries(data)
+    .map(([id,item]) => ({
+      id:id,
+      word:item.word || "",
+      meaning:item.meaning || ""
+    }))
+    .filter(item => item.word.trim() !== "");
+
+  renderWords(englishVocabulary,"englishWords","english");
+  updateWordProgress();
+},function(error){
+  document.getElementById("englishWords").textContent =
+    "خطا در دریافت واژگان انگلیسی.";
+  console.error("English Firebase error:",error);
+});
+
+/* LOAD ARABIC WORDS */
+onValue(ref(db,"vocabulary/arabic"),function(snapshot){
+  const data = snapshot.val() || {};
+
+  arabicVocabulary = Object.entries(data)
+    .map(([id,item]) => ({
+      id:id,
+      word:item.word || "",
+      meaning:item.meaning || ""
+    }))
+    .filter(item => item.word.trim() !== "");
+
+  renderWords(arabicVocabulary,"arabicWords","arabic");
+  updateWordProgress();
+},function(error){
+  document.getElementById("arabicWords").textContent =
+    "خطا در دریافت واژگان عربی.";
+  console.error("Arabic Firebase error:",error);
+});
 
 </script>
-
 </body>
 </html>
