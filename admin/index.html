@@ -1,308 +1,372 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESLO | پنل مدیریت</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت | ESLO</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b0e;color:#fff;
- font-family:Vazirmatn,sans-serif;padding:20px;
-}
-.container{max-width:850px;margin:auto}
-header{
- padding:22px;border:1px solid #39321b;
- border-radius:18px;background:#151515;margin-bottom:20px;
-}
-.logo{color:#ffe500;font-size:25px;font-weight:800}
-.subtitle{color:#aaa;font-size:13px}
-.card{
- background:#151719;border:1px solid #303030;
- border-radius:16px;padding:22px;margin-bottom:18px;
-}
-h2{font-size:18px;margin-top:0}
-input,select{
- width:100%;padding:13px;margin:7px 0 15px;
- background:#090b0e;border:1px solid #444;
- border-radius:10px;color:white;font:inherit;
-}
-button{
- border:0;border-radius:10px;padding:12px 18px;
- background:#ffe500;color:#111;font:inherit;
- font-weight:800;cursor:pointer;margin:4px;
-}
-button.secondary{background:#292929;color:white}
-button.danger{background:#702525;color:white}
+body{margin:0;background:#090b0e;color:#f5f5f5;font-family:Vazirmatn,sans-serif;padding:20px}
+.wrap{max-width:950px;margin:auto}
+h1,h2{color:#ffe500}
+.card{background:#14181e;border:1px solid #303741;border-radius:16px;padding:20px;margin:18px 0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#090b0e;border:1px solid #3b4653;border-radius:9px;color:white;font:inherit}
+button{border:0;border-radius:9px;padding:11px 17px;margin:5px;background:#ffe500;color:#111;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#29313b;color:white}
+button.danger{background:#a83232;color:white}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
 .hidden{display:none!important}
-.word{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;padding:13px 0;border-bottom:1px solid #333;
-}
-.word small{display:block;color:#aaa;margin-top:4px}
-#message{color:#ffe500;font-size:13px;line-height:2}
-@media(max-width:500px){
- body{padding:12px}
- .word{align-items:flex-start;flex-direction:column}
-}
+.item{padding:12px;border-bottom:1px solid #303741}
+small,.muted{color:#aab3bd}
+.status{padding:10px;border-radius:9px;background:#202832;margin:10px 0}
+label{display:block;margin-top:8px}
 </style>
 </head>
-
 <body>
-<div class="container">
+<div class="wrap">
+<h1>ESLO ACADEMY</h1>
+<p class="muted">پنل مدیریت آکادمی اسلو</p>
 
-<header>
- <div class="logo">ESLO ACADEMY</div>
- <div class="subtitle">پنل مدیریت واژگان</div>
-</header>
-
-<section class="card" id="loginBox">
- <h2>ورود مدیر</h2>
- <form id="loginForm">
-  <label>ایمیل مدیر</label>
-  <input id="email" type="email" required placeholder="ایمیل حساب Firebase">
-  <label>رمز عبور</label>
-  <input id="password" type="password" required placeholder="رمز عبور">
-  <button type="submit">ورود به پنل</button>
- </form>
- <p id="loginMessage"></p>
+<!-- ورود مدیریت واژگان -->
+<section class="card">
+<h2>مدیریت واژگان</h2>
+<div id="firebaseLogin">
+<input id="fbEmail" type="email" placeholder="ایمیل مدیر">
+<input id="fbPassword" type="password" placeholder="رمز عبور Firebase">
+<button onclick="firebaseLogin()">ورود به مدیریت واژگان</button>
+</div>
+<div id="vocabPanel" class="hidden">
+<div class="row">
+<select id="language">
+<option value="english">انگلیسی</option>
+<option value="arabic">عربی</option>
+</select>
+<button class="secondary" onclick="loadWords()">نمایش واژگان</button>
+<button class="secondary" onclick="firebaseLogout()">خروج</button>
+</div>
+<input id="word" placeholder="کلمه">
+<input id="meaning" placeholder="معنی">
+<input id="wordId" type="hidden">
+<button onclick="saveWord()">ذخیره واژه</button>
+<button class="secondary" onclick="clearWord()">لغو ویرایش</button>
+<div id="wordList"></div>
+</div>
 </section>
 
-<section id="adminPanel" class="hidden">
+<!-- ورود مدیریت آزمون -->
+<section class="card">
+<h2>مدیریت آزمون‌های ماز</h2>
+<div id="supabaseLogin">
+<input id="sbEmail" type="email" value="eslo.org@gmail.com" placeholder="ایمیل مدیر">
+<input id="sbPassword" type="password" placeholder="رمز عبور Supabase">
+<button onclick="supabaseLogin()">ورود به مدیریت آزمون‌ها</button>
+</div>
+<div id="examPanel" class="hidden">
+<div class="status" id="sbStatus">به مدیریت آزمون‌ها خوش آمدید.</div>
+<button class="secondary" onclick="supabaseLogout()">خروج از مدیریت آزمون‌ها</button>
 
- <div class="card">
-  <h2>مدیریت واژگان</h2>
+<h3>ساخت آزمون جدید</h3>
+<input id="examTitle" placeholder="عنوان آزمون">
+<textarea id="examDescription" placeholder="توضیحات آزمون"></textarea>
+<input id="examDuration" type="number" min="1" placeholder="مدت آزمون به دقیقه">
+<button onclick="createExam()">ایجاد آزمون</button>
 
-  <label>زبان</label>
-  <select id="language">
-   <option value="english">انگلیسی</option>
-   <option value="arabic">عربی</option>
-  </select>
+<hr>
+<h3>آزمون‌های ثبت‌شده</h3>
+<div id="examList">در حال دریافت آزمون‌ها...</div>
 
-  <label>کلمه</label>
-  <input id="word" placeholder="مثلاً Success">
-
-  <label>معنی فارسی</label>
-  <input id="meaning" placeholder="مثلاً موفقیت">
-
-  <button id="saveBtn">افزودن واژه</button>
-  <button class="secondary hidden" id="cancelBtn">لغو ویرایش</button>
-  <p id="message"></p>
- </div>
-
- <div class="card">
-  <h2>واژگان ثبت‌شده</h2>
-  <div id="wordList">در حال دریافت واژگان...</div>
- </div>
-
- <button class="secondary" id="logoutBtn">خروج از حساب</button>
+<hr>
+<div id="questionPanel" class="hidden">
+<h3 id="selectedExamTitle">مدیریت سؤال‌ها</h3>
+<input id="questionNumber" type="number" placeholder="شماره سؤال">
+<input id="questionSubject" placeholder="نام درس">
+<textarea id="questionText" placeholder="متن سؤال"></textarea>
+<input id="optionA" placeholder="گزینه اول">
+<input id="optionB" placeholder="گزینه دوم">
+<input id="optionC" placeholder="گزینه سوم">
+<input id="optionD" placeholder="گزینه چهارم">
+<label>پاسخ صحیح</label>
+<select id="correctOption">
+<option value="A">گزینه اول</option>
+<option value="B">گزینه دوم</option>
+<option value="C">گزینه سوم</option>
+<option value="D">گزینه چهارم</option>
+</select>
+<button onclick="saveQuestion()">ثبت سؤال و پاسخ صحیح</button>
+<div id="questionList"></div>
+</div>
+</div>
 </section>
-
+<div id="message" class="status">آماده</div>
 </div>
 
-<script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-import {
- getAuth, signInWithEmailAndPassword,
- onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
- getDatabase, ref, push, set, update, remove, onValue
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
+<script>
+// Firebase: مدیریت واژگان
 const firebaseConfig = {
- apiKey: "AIzaSyCy0VxR4lHf9iafhExY_U3y7gNEuJmswgU",
- authDomain: "eslo-academy.firebaseapp.com",
- databaseURL: "https://eslo-academy-default-rtdb.europe-west1.firebasedatabase.app",
- projectId: "eslo-academy",
- storageBucket: "eslo-academy.firebasestorage.app",
- messagingSenderId: "13436922608",
- appId: "1:13436922608:web:4a69962ec3614f8cc77035",
- measurementId: "G-9F1JVWKJX1"
+ apiKey:"AIzaSyCy0VxR4lHf9iafhExY_U3y7gNEuJmswgU",
+ authDomain:"eslo-academy.firebaseapp.com",
+ databaseURL:"https://eslo-academy-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"eslo-academy",
+ appId:"1:13436922608:web:4a69962ec3614f8cc77035"
 };
+const ADMIN_UID="xUIbVmMDSofAMDqv80HQbW1ftUq2";
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.database();
 
-const ADMIN_UID = "xUIbVmMDSofAMDqv80HQbW1ftUq2";
+function msg(t){document.getElementById("message").textContent=t}
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-
-const loginBox = document.getElementById("loginBox");
-const adminPanel = document.getElementById("adminPanel");
-const loginMessage = document.getElementById("loginMessage");
-const message = document.getElementById("message");
-const wordList = document.getElementById("wordList");
-
-let editingId = null;
-let editingLanguage = null;
-let currentLanguage = "english";
-let unsubscribe = null;
-
-document.getElementById("loginForm").addEventListener("submit", async e => {
- e.preventDefault();
- loginMessage.textContent = "در حال ورود...";
-
- try {
-  await signInWithEmailAndPassword(
-   auth,
-   document.getElementById("email").value.trim(),
-   document.getElementById("password").value
+async function firebaseLogin(){
+ try{
+  await auth.signInWithEmailAndPassword(
+   document.getElementById("fbEmail").value.trim(),
+   document.getElementById("fbPassword").value
   );
- } catch(error) {
-  loginMessage.textContent = "ورود ناموفق بود. ایمیل و رمز را بررسی کن.";
- }
+ }catch(e){msg("خطا در ورود Firebase: "+e.message)}
+}
+function firebaseLogout(){auth.signOut()}
+auth.onAuthStateChanged(user=>{
+ const allowed=user && user.uid===ADMIN_UID;
+ document.getElementById("firebaseLogin").classList.toggle("hidden",!!allowed);
+ document.getElementById("vocabPanel").classList.toggle("hidden",!allowed);
+ if(user && !allowed){auth.signOut();msg("این حساب دسترسی مدیریت واژگان ندارد.")}
+ if(allowed)loadWords();
 });
 
-onAuthStateChanged(auth, user => {
- if (unsubscribe) {
-  unsubscribe();
-  unsubscribe = null;
- }
-
- if (!user) {
-  loginBox.classList.remove("hidden");
-  adminPanel.classList.add("hidden");
-  return;
- }
-
- if (user.uid !== ADMIN_UID) {
-  signOut(auth);
-  loginMessage.textContent = "این حساب اجازه ورود به پنل را ندارد.";
-  return;
- }
-
- loginBox.classList.add("hidden");
- adminPanel.classList.remove("hidden");
- loadWords();
-});
-
-function loadWords(){
- const path = "vocabulary/" + currentLanguage;
-
- if (unsubscribe) unsubscribe();
-
- unsubscribe = onValue(ref(db,path), snapshot => {
-  wordList.replaceChildren();
-
-  if (!snapshot.exists()) {
-   wordList.textContent = "هنوز واژه‌ای ثبت نشده است.";
-   return;
-  }
-
-  snapshot.forEach(item => {
-   const data = item.val();
-
-   const row = document.createElement("div");
-   row.className = "word";
-
-   const info = document.createElement("div");
-   const title = document.createElement("strong");
-   const meaning = document.createElement("small");
-
-   title.textContent = data.word || "";
-   meaning.textContent = data.meaning || "";
-
-   info.append(title,meaning);
-
-   const actions = document.createElement("div");
-
-   const edit = document.createElement("button");
-   edit.className = "secondary";
-   edit.textContent = "ویرایش";
-   edit.onclick = () => editWord(item.key,data,currentLanguage);
-
-   const del = document.createElement("button");
-   del.className = "danger";
-   del.textContent = "حذف";
-   del.onclick = () => deleteWord(item.key,currentLanguage);
-
-   actions.append(edit,del);
-   row.append(info,actions);
-   wordList.append(row);
+function currentPath(){
+ return "vocabulary/"+document.getElementById("language").value;
+}
+function clearWord(){
+ document.getElementById("word").value="";
+ document.getElementById("meaning").value="";
+ document.getElementById("wordId").value="";
+}
+async function loadWords(){
+ if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+ try{
+  const snap=await db.ref(currentPath()).once("value");
+  const list=document.getElementById("wordList");
+  list.innerHTML="";
+  snap.forEach(child=>{
+   const v=child.val()||{};
+   const div=document.createElement("div");
+   div.className="item";
+   const title=document.createElement("strong");
+   title.textContent=v.word||"";
+   const meaning=document.createElement("span");
+   meaning.textContent=" — "+(v.meaning||"");
+   const edit=document.createElement("button");
+   edit.textContent="ویرایش";
+   edit.className="secondary";
+   edit.onclick=()=>editWord(child.key,v);
+   const del=document.createElement("button");
+   del.textContent="حذف";
+   del.className="danger";
+   del.onclick=()=>deleteWord(child.key);
+   div.append(title,meaning,edit,del);
+   list.appendChild(div);
   });
- }, error => {
-  wordList.textContent = "خطا در دریافت اطلاعات.";
- });
+ }catch(e){msg("خطا در دریافت واژگان: "+e.message)}
 }
+function editWord(id,v){
+ document.getElementById("wordId").value=id;
+ document.getElementById("word").value=v.word||"";
+ document.getElementById("meaning").value=v.meaning||"";
+}
+async function saveWord(){
+ if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+ const word=document.getElementById("word").value.trim();
+ const meaning=document.getElementById("meaning").value.trim();
+ const id=document.getElementById("wordId").value;
+ if(!word||!meaning)return msg("کلمه و معنی را وارد کن.");
+ try{
+  const ref=db.ref(currentPath());
+  if(id)await ref.child(id).update({word,meaning});
+  else await ref.push({word,meaning});
+  clearWord();loadWords();msg("واژه ذخیره شد.");
+ }catch(e){msg("خطا: "+e.message)}
+}
+async function deleteWord(id){
+ if(!confirm("این واژه حذف شود؟"))return;
+ try{await db.ref(currentPath()+"/"+id).remove();loadWords();msg("واژه حذف شد.")}
+ catch(e){msg("خطا: "+e.message)}
+}
+document.getElementById("language").addEventListener("change",loadWords);
 
-document.getElementById("language").addEventListener("change",e => {
- currentLanguage = e.target.value;
- editingId = null;
- resetForm();
- loadWords();
-});
+// Supabase: مدیریت آزمون
+const SUPABASE_URL="https://miowoaxngrjasfghbcty.supabase.co";
+const SUPABASE_KEY="sb_publishable_DDrBnSl70g4wIR9lCudnhA_nYm-g0o3";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let selectedExam=null;
 
-document.getElementById("saveBtn").addEventListener("click", async () => {
- const word = document.getElementById("word").value.trim();
- const meaning = document.getElementById("meaning").value.trim();
-
- if (!word || !meaning) {
-  message.textContent = "لطفاً کلمه و معنی را وارد کن.";
-  return;
- }
-
- try {
-  const path = "vocabulary/" + currentLanguage;
-
-  if (editingId && editingLanguage === currentLanguage) {
-   await update(ref(db,path + "/" + editingId),{word,meaning});
-   message.textContent = "واژه ویرایش شد.";
-  } else {
-   const newWord = push(ref(db,path));
-   await set(newWord,{word,meaning});
-   message.textContent = "واژه با موفقیت اضافه شد.";
+async function supabaseLogin(){
+ const email=document.getElementById("sbEmail").value.trim();
+ const password=document.getElementById("sbPassword").value;
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(data.user.email.toLowerCase()!=="eslo.org@gmail.com"){
+   await sb.auth.signOut();
+   throw new Error("این حساب مدیر اصلی نیست.");
   }
-
-  resetForm();
- } catch(error) {
-  message.textContent = "ذخیره انجام نشد. دسترسی مدیر را بررسی کن.";
+  showExamPanel();
+ }catch(e){msg("خطای ورود آزمون: "+e.message)}
+}
+async function supabaseLogout(){
+ await sb.auth.signOut();
+ document.getElementById("examPanel").classList.add("hidden");
+ document.getElementById("supabaseLogin").classList.remove("hidden");
+}
+async function showExamPanel(){
+ document.getElementById("supabaseLogin").classList.add("hidden");
+ document.getElementById("examPanel").classList.remove("hidden");
+ document.getElementById("sbStatus").textContent="ورود مدیر آزمون موفق بود.";
+ await loadExams();
+}
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  document.getElementById("examPanel").classList.add("hidden");
+  document.getElementById("supabaseLogin").classList.remove("hidden");
  }
 });
 
-function editWord(id,data,language){
- editingId = id;
- editingLanguage = language;
- currentLanguage = language;
-
- document.getElementById("language").value = language;
- document.getElementById("word").value = data.word || "";
- document.getElementById("meaning").value = data.meaning || "";
-
- document.getElementById("saveBtn").textContent = "ذخیره ویرایش";
- document.getElementById("cancelBtn").classList.remove("hidden");
- message.textContent = "در حال ویرایش واژه...";
+async function createExam(){
+ const title=document.getElementById("examTitle").value.trim();
+ const description=document.getElementById("examDescription").value.trim();
+ const duration=parseInt(document.getElementById("examDuration").value,10);
+ if(!title||!duration||duration<1)return msg("عنوان و زمان معتبر آزمون را وارد کن.");
+ try{
+  const {error}=await sb.from("exams").insert({
+   title,description,duration_minutes:duration,is_published:false
+  });
+  if(error)throw error;
+  document.getElementById("examTitle").value="";
+  document.getElementById("examDescription").value="";
+  document.getElementById("examDuration").value="";
+  msg("آزمون ساخته شد.");
+  await loadExams();
+ }catch(e){msg("خطا در ساخت آزمون: "+e.message)}
 }
-
-async function deleteWord(id,language){
- if (!confirm("این واژه حذف شود؟")) return;
-
- try {
-  await remove(ref(db,"vocabulary/" + language + "/" + id));
-  message.textContent = "واژه حذف شد.";
- } catch(error) {
-  message.textContent = "حذف انجام نشد.";
- }
+async function loadExams(){
+ const list=document.getElementById("examList");
+ list.textContent="در حال دریافت...";
+ try{
+  const {data,error}=await sb.from("exams")
+   .select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  list.innerHTML="";
+  if(!data.length){list.textContent="هنوز آزمونی ساخته نشده است.";return}
+  data.forEach(exam=>{
+   const div=document.createElement("div");
+   div.className="item";
+   const title=document.createElement("strong");
+   title.textContent=exam.title+" ";
+   const state=document.createElement("small");
+   state.textContent=exam.is_published?"منتشر شده":"پیش‌نویس";
+   const open=document.createElement("button");
+   open.textContent="مدیریت سؤال‌ها";
+   open.onclick=()=>openQuestions(exam);
+   const publish=document.createElement("button");
+   publish.className="secondary";
+   publish.textContent=exam.is_published?"غیرفعال‌کردن":"انتشار آزمون";
+   publish.onclick=()=>togglePublish(exam);
+   const del=document.createElement("button");
+   del.className="danger";
+   del.textContent="حذف آزمون";
+   del.onclick=()=>deleteExam(exam.id);
+   div.append(title,state,document.createElement("br"),open,publish,del);
+   list.appendChild(div);
+  });
+ }catch(e){list.textContent="خطا: "+e.message}
 }
-
-function resetForm(){
- editingId = null;
- editingLanguage = null;
-
- document.getElementById("word").value = "";
- document.getElementById("meaning").value = "";
- document.getElementById("saveBtn").textContent = "افزودن واژه";
- document.getElementById("cancelBtn").classList.add("hidden");
+async function togglePublish(exam){
+ try{
+  const {error}=await sb.from("exams").update({
+   is_published:!exam.is_published
+  }).eq("id",exam.id);
+  if(error)throw error;
+  msg("وضعیت انتشار تغییر کرد.");
+  await loadExams();
+ }catch(e){msg("خطا: "+e.message)}
 }
-
-document.getElementById("cancelBtn").onclick = resetForm;
-
-document.getElementById("logoutBtn").onclick = () => signOut(auth);
+async function deleteExam(id){
+ if(!confirm("آزمون حذف شود؟"))return;
+ try{
+  const {error}=await sb.from("exams").delete().eq("id",id);
+  if(error)throw error;
+  document.getElementById("questionPanel").classList.add("hidden");
+  msg("درخواست حذف آزمون انجام شد.");
+  await loadExams();
+ }catch(e){msg("خطا در حذف: "+e.message)}
+}
+async function openQuestions(exam){
+ selectedExam=exam;
+ document.getElementById("questionPanel").classList.remove("hidden");
+ document.getElementById("selectedExamTitle").textContent="سؤال‌های آزمون: "+exam.title;
+ await loadQuestions();
+}
+async function saveQuestion(){
+ if(!selectedExam)return;
+ const number=parseInt(document.getElementById("questionNumber").value,10);
+ const subject=document.getElementById("questionSubject").value.trim();
+ const question=document.getElementById("questionText").value.trim();
+ const a=document.getElementById("optionA").value.trim();
+ const b=document.getElementById("optionB").value.trim();
+ const c=document.getElementById("optionC").value.trim();
+ const d=document.getElementById("optionD").value.trim();
+ const correct=document.getElementById("correctOption").value;
+ if(!number||!subject||!question||!a||!b||!c||!d)
+  return msg("تمام فیلدهای سؤال را تکمیل کن.");
+ try{
+  const {data,error}=await sb.from("questions").insert({
+   exam_id:selectedExam.id,
+   question_number:number,
+   subject,
+   question_text:question,
+   option_a:a,option_b:b,option_c:c,option_d:d
+  }).select("id").single();
+  if(error)throw error;
+  const {error:keyError}=await sb.from("answer_keys").insert({
+   question_id:data.id,
+   correct_option:correct
+  });
+  if(keyError){
+   await sb.from("questions").delete().eq("id",data.id);
+   throw keyError;
+  }
+  ["questionNumber","questionSubject","questionText","optionA","optionB","optionC","optionD"]
+   .forEach(id=>document.getElementById(id).value="");
+  msg("سؤال و پاسخ صحیح ثبت شدند.");
+  await loadQuestions();
+ }catch(e){msg("خطا در ثبت سؤال: "+e.message)}
+}
+async function loadQuestions(){
+ const list=document.getElementById("questionList");
+ list.textContent="در حال دریافت سؤال‌ها...";
+ try{
+  const {data,error}=await sb.from("questions")
+   .select("*").eq("exam_id",selectedExam.id)
+   .order("question_number");
+  if(error)throw error;
+  list.innerHTML="<h4>سؤال‌های ثبت‌شده</h4>";
+  if(!data.length){list.textContent="هنوز سؤالی ثبت نشده است.";return}
+  data.forEach(q=>{
+   const div=document.createElement("div");
+   div.className="item";
+   div.textContent="سؤال "+q.question_number+" | "+q.subject+" | "+q.question_text;
+   list.appendChild(div);
+  });
+ }catch(e){list.textContent="خطا: "+e.message}
+}
 </script>
 </body>
 </html>
