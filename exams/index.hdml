@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون‌های آزمایشی | ESLO</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#090b0e;color:#fff;font-family:Vazirmatn,sans-serif}
+main{max-width:850px;margin:auto}
+h1,h2{color:#ffe500}
+.card{background:#151a20;border:1px solid #303741;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#ffe500;color:#111;border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+input{width:100%;padding:12px;margin:7px 0;background:#090b0e;color:white;border:1px solid #3b4653;border-radius:9px;font:inherit}
+.exam{border-bottom:1px solid #303741;padding:15px 0}
+.muted{color:#aab3bd}
+.status{background:#202832;padding:12px;border-radius:9px;margin:15px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>ESLO ACADEMY</h1>
+<p class="muted">سامانه آزمون‌های آزمایشی</p>
+
+<section class="card">
+<h2>ورود دانش‌آموز</h2>
+<div id="loginBox">
+<input id="email" type="email" placeholder="ایمیل حساب دانش‌آموز">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود به حساب</button>
+<p class="muted">اگر حساب نداری، ابتدا از صفحه ثبت‌نام سایت حساب بساز.</p>
+</div>
+<div id="userBox" class="hidden">
+<p id="userEmail"></p>
+<button onclick="logout()">خروج از حساب</button>
+</div>
+</section>
+
+<section class="card">
+<h2>آزمون‌های منتشرشده</h2>
+<div id="status" class="status">برای مشاهده آزمون‌ها وارد حساب خود شو.</div>
+<div id="examList"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL="https://miowoaxngrjasfghbcty.supabase.co";
+const KEY="sb_publishable_DDrBnSl70g4wIR9lCudnhA_nYm-g0o3";
+const supabaseClient=window.supabase.createClient(URL,KEY);
+
+const statusBox=document.getElementById("status");
+const loginBox=document.getElementById("loginBox");
+const userBox=document.getElementById("userBox");
+const examList=document.getElementById("examList");
+
+function status(text){
+ statusBox.textContent=text;
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password)return status("ایمیل و رمز عبور را وارد کن.");
+ status("در حال ورود...");
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error)return status("خطا در ورود: "+error.message);
+ showUser(data.user);
+ await loadExams();
+}
+
+async function logout(){
+ await supabaseClient.auth.signOut();
+ loginBox.classList.remove("hidden");
+ userBox.classList.add("hidden");
+ examList.innerHTML="";
+ status("برای مشاهده آزمون‌ها وارد حساب خود شو.");
+}
+
+function showUser(user){
+ loginBox.classList.add("hidden");
+ userBox.classList.remove("hidden");
+ document.getElementById("userEmail").textContent="حساب واردشده: "+user.email;
+}
+
+async function loadExams(){
+ status("در حال دریافت آزمون‌ها...");
+ examList.innerHTML="";
+ const {data,error}=await supabaseClient
+  .from("exams")
+  .select("id,title,description,duration_minutes,created_at")
+  .eq("is_published",true)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  status("خطا در دریافت آزمون‌ها: "+error.message);
+  return;
+ }
+
+ if(!data.length){
+  status("در حال حاضر آزمون منتشرشده‌ای وجود ندارد.");
+  return;
+ }
+
+ status("آزمون‌های قابل شرکت:");
+ data.forEach(exam=>{
+  const card=document.createElement("div");
+  card.className="exam";
+
+  const title=document.createElement("h3");
+  title.textContent=exam.title;
+
+  const desc=document.createElement("p");
+  desc.className="muted";
+  desc.textContent=exam.description||"بدون توضیحات";
+
+  const duration=document.createElement("p");
+  duration.textContent="مدت آزمون: "+exam.duration_minutes+" دقیقه";
+
+  card.append(title,desc,duration);
+  examList.appendChild(card);
+ });
+}
+
+supabaseClient.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  showUser(data.session.user);
+  await loadExams();
+ }
+});
+</script>
+</body>
+</html>
