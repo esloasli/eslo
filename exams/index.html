@@ -3,134 +3,375 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>آزمون‌های آزمایشی | ESLO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0e">
+<title>آزمون‌های آزمایشی | ESLO ACADEMY</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#090b0e;color:#fff;font-family:Vazirmatn,sans-serif}
-main{max-width:850px;margin:auto}
+
+body{
+ margin:0;
+ padding:20px;
+ background:#090b0e;
+ color:#f5f5f5;
+ font-family:Vazirmatn,sans-serif;
+}
+
+main{
+ max-width:850px;
+ margin:auto;
+}
+
+header{
+ padding:25px 0;
+ border-bottom:1px solid #303741;
+ margin-bottom:25px;
+}
+
 h1,h2{color:#ffe500}
-.card{background:#151a20;border:1px solid #303741;border-radius:16px;padding:20px;margin:16px 0}
-button{background:#ffe500;color:#111;border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
-input{width:100%;padding:12px;margin:7px 0;background:#090b0e;color:white;border:1px solid #3b4653;border-radius:9px;font:inherit}
-.exam{border-bottom:1px solid #303741;padding:15px 0}
+
+h1{font-size:28px}
+
+.card{
+ background:#14181e;
+ border:1px solid #303741;
+ border-radius:16px;
+ padding:22px;
+ margin:18px 0;
+}
+
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ background:#090b0e;
+ color:white;
+ border:1px solid #3b4653;
+ border-radius:9px;
+ font:inherit;
+ outline:none;
+}
+
+input:focus{
+ border-color:#ffe500;
+}
+
+button{
+ background:#ffe500;
+ color:#111;
+ border:0;
+ border-radius:9px;
+ padding:12px 20px;
+ margin-top:10px;
+ font:inherit;
+ font-weight:800;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.secondary{
+ background:#29313b;
+ color:white;
+}
+
 .muted{color:#aab3bd}
-.status{background:#202832;padding:12px;border-radius:9px;margin:15px 0}
-.hidden{display:none}
+
+.status{
+ background:#202832;
+ padding:13px;
+ border-radius:9px;
+ margin:15px 0;
+ line-height:1.9;
+}
+
+.exam{
+ border:1px solid #303741;
+ border-radius:12px;
+ padding:17px;
+ margin:14px 0;
+}
+
+.exam h3{color:#ffe500}
+
+.hidden{display:none!important}
+
+footer{
+ text-align:center;
+ color:#7f8994;
+ padding:25px 0;
+ font-size:13px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
+<header>
 <h1>ESLO ACADEMY</h1>
-<p class="muted">سامانه آزمون‌های آزمایشی</p>
+<p class="muted">سامانه آزمون‌های آزمایشی آکادمی اسلو</p>
+</header>
 
 <section class="card">
 <h2>ورود دانش‌آموز</h2>
+
 <div id="loginBox">
-<input id="email" type="email" placeholder="ایمیل حساب دانش‌آموز">
-<input id="password" type="password" placeholder="رمز عبور">
-<button onclick="login()">ورود به حساب</button>
-<p class="muted">اگر حساب نداری، ابتدا از صفحه ثبت‌نام سایت حساب بساز.</p>
+<label for="email">ایمیل</label>
+<input id="email" type="email" placeholder="ایمیل ثبت‌نام‌شده" autocomplete="email">
+
+<label for="password">رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+
+<button type="button" id="loginBtn">ورود به حساب</button>
+
+<p class="muted">
+برای شرکت در آزمون ابتدا باید در سایت آکادمی اسلو حساب داشته باشی.
+</p>
 </div>
+
 <div id="userBox" class="hidden">
 <p id="userEmail"></p>
-<button onclick="logout()">خروج از حساب</button>
+<button type="button" id="logoutBtn" class="secondary">خروج از حساب</button>
 </div>
 </section>
 
 <section class="card">
 <h2>آزمون‌های منتشرشده</h2>
-<div id="status" class="status">برای مشاهده آزمون‌ها وارد حساب خود شو.</div>
+
+<div id="status" class="status">
+برای مشاهده آزمون‌ها وارد حساب خود شو.
+</div>
+
 <div id="examList"></div>
 </section>
+
+<footer>
+ESLO ACADEMY | سامانه آزمون آزمایشی
+</footer>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const URL="https://miowoaxngrjasfghbcty.supabase.co";
-const KEY="sb_publishable_DDrBnSl70g4wIR9lCudnhA_nYm-g0o3";
-const supabaseClient=window.supabase.createClient(URL,KEY);
+(function(){
 
-const statusBox=document.getElementById("status");
-const loginBox=document.getElementById("loginBox");
-const userBox=document.getElementById("userBox");
-const examList=document.getElementById("examList");
+"use strict";
 
-function status(text){
- statusBox.textContent=text;
+const SUPABASE_URL = "https://miowoaxngrjasfghbcty.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_DDrBnSl70g4wIR9lCudnhA_nYm-g0o3";
+
+const statusBox = document.getElementById("status");
+const loginBox = document.getElementById("loginBox");
+const userBox = document.getElementById("userBox");
+const examList = document.getElementById("examList");
+const loginBtn = document.getElementById("loginBtn");
+
+let client = null;
+
+function showStatus(message){
+ statusBox.textContent = message;
 }
 
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(!email||!password)return status("ایمیل و رمز عبور را وارد کن.");
- status("در حال ورود...");
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error)return status("خطا در ورود: "+error.message);
- showUser(data.user);
- await loadExams();
-}
-
-async function logout(){
- await supabaseClient.auth.signOut();
- loginBox.classList.remove("hidden");
- userBox.classList.add("hidden");
- examList.innerHTML="";
- status("برای مشاهده آزمون‌ها وارد حساب خود شو.");
+function showError(message){
+ showStatus("خطا: " + message);
 }
 
 function showUser(user){
  loginBox.classList.add("hidden");
  userBox.classList.remove("hidden");
- document.getElementById("userEmail").textContent="حساب واردشده: "+user.email;
+
+ document.getElementById("userEmail").textContent =
+ "حساب واردشده: " + user.email;
+}
+
+function showLogin(){
+ loginBox.classList.remove("hidden");
+ userBox.classList.add("hidden");
+ examList.innerHTML = "";
+ showStatus("برای مشاهده آزمون‌ها وارد حساب خود شو.");
+}
+
+async function login(){
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || !password){
+  showStatus("لطفاً ایمیل و رمز عبور را وارد کن.");
+  return;
+ }
+
+ loginBtn.disabled = true;
+ loginBtn.textContent = "در حال ورود...";
+
+ try{
+
+  const {data,error} = await client.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
+  if(!data.user){
+   throw new Error("اطلاعات حساب دریافت نشد.");
+  }
+
+  showUser(data.user);
+
+  await loadExams();
+
+ }catch(error){
+
+  showError(error.message || "ورود انجام نشد.");
+
+ }finally{
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "ورود به حساب";
+
+ }
+}
+
+async function logout(){
+
+ try{
+
+  const {error} = await client.auth.signOut();
+
+  if(error) throw error;
+
+  showLogin();
+
+ }catch(error){
+
+  showError(error.message);
+
+ }
 }
 
 async function loadExams(){
- status("در حال دریافت آزمون‌ها...");
- examList.innerHTML="";
- const {data,error}=await supabaseClient
-  .from("exams")
-  .select("id,title,description,duration_minutes,created_at")
-  .eq("is_published",true)
-  .order("created_at",{ascending:false});
 
- if(error){
-  status("خطا در دریافت آزمون‌ها: "+error.message);
-  return;
+ examList.innerHTML = "";
+ showStatus("در حال دریافت آزمون‌ها...");
+
+ try{
+
+  const {data,error} = await client
+   .from("exams")
+   .select("id,title,description,duration_minutes,created_at")
+   .eq("is_published",true)
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  if(!data || data.length === 0){
+   showStatus("در حال حاضر آزمون منتشرشده‌ای وجود ندارد.");
+   return;
+  }
+
+  showStatus("آزمون‌های قابل شرکت:");
+
+  data.forEach(function(exam){
+
+   const card = document.createElement("div");
+   card.className = "exam";
+
+   const title = document.createElement("h3");
+   title.textContent = exam.title;
+
+   const description = document.createElement("p");
+   description.className = "muted";
+   description.textContent = exam.description || "بدون توضیحات";
+
+   const duration = document.createElement("p");
+   duration.textContent =
+    "مدت آزمون: " + exam.duration_minutes + " دقیقه";
+
+   card.appendChild(title);
+   card.appendChild(description);
+   card.appendChild(duration);
+
+   examList.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  showError(error.message || "دریافت آزمون‌ها ناموفق بود.");
+
  }
-
- if(!data.length){
-  status("در حال حاضر آزمون منتشرشده‌ای وجود ندارد.");
-  return;
- }
-
- status("آزمون‌های قابل شرکت:");
- data.forEach(exam=>{
-  const card=document.createElement("div");
-  card.className="exam";
-
-  const title=document.createElement("h3");
-  title.textContent=exam.title;
-
-  const desc=document.createElement("p");
-  desc.className="muted";
-  desc.textContent=exam.description||"بدون توضیحات";
-
-  const duration=document.createElement("p");
-  duration.textContent="مدت آزمون: "+exam.duration_minutes+" دقیقه";
-
-  card.append(title,desc,duration);
-  examList.appendChild(card);
- });
 }
 
-supabaseClient.auth.getSession().then(async ({data})=>{
- if(data.session){
-  showUser(data.session.user);
-  await loadExams();
+async function initialize(){
+
+ if(!window.supabase){
+  showStatus("کتابخانه اتصال به سامانه بارگذاری نشد. اینترنت را بررسی کن.");
+  loginBtn.disabled = true;
+  return;
  }
-});
+
+ try{
+
+  client = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
+
+  loginBtn.addEventListener("click",login);
+
+  document.getElementById("logoutBtn")
+   .addEventListener("click",logout);
+
+  document.getElementById("password")
+   .addEventListener("keydown",function(event){
+    if(event.key === "Enter") login();
+   });
+
+  const {data,error} = await client.auth.getSession();
+
+  if(error) throw error;
+
+  if(data.session){
+
+   showUser(data.session.user);
+   await loadExams();
+
+  }else{
+
+   showLogin();
+
+  }
+
+  client.auth.onAuthStateChange(function(event,session){
+
+   if(event === "SIGNED_OUT"){
+    showLogin();
+   }
+
+  });
+
+ }catch(error){
+
+  showError(error.message || "اتصال برقرار نشد.");
+
+ }
+
+}
+
+initialize();
+
+})();
 </script>
+
 </body>
 </html>
